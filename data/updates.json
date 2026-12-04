@@ -1,5 +1,62 @@
 [
  {
+  "fetched_at": "2026-12-04T14:51:46+00:00",
+  "summary_pt": "3 documento(s) novo(s). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "3 new document(s). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000pgS7VIAU",
+     "title": "Transport Assessment Addendum Note - Appendix A-C",
+     "category": "Supporting Document",
+     "date": "2026-12-04",
+     "published": "2026-12-04",
+     "ext": "pdf",
+     "size": 6861804,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000pgS7VIAU"
+    },
+    {
+     "id": "068Tv00000pgFAMIA2",
+     "title": "Transport Assessment Addendum Note - APPENDIX D",
+     "category": "Supporting Document",
+     "date": "2026-12-04",
+     "published": "2026-12-04",
+     "ext": "pdf",
+     "size": 7229553,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000pgFAMIA2"
+    },
+    {
+     "id": "068Tv00000pgLFhIAM",
+     "title": "Cover Letter to accompany - Transport Assessment Addendum Note",
+     "category": "Correspondence",
+     "date": "2026-12-04",
+     "published": "2026-12-04",
+     "ext": "pdf",
+     "size": 698058,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000pgLFhIAM"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3638,
+   "comments_delta": 0,
+   "stance_delta": {}
+  }
+ },
+ {
   "fetched_at": "2026-12-03T07:21:38+00:00",
   "summary_pt": "Nenhum documento novo. +1 comentário(s) públicos (total 3638). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "No new documents. +1 public comment(s) (total 3638). Not yet decided; no committee date published on the register.",

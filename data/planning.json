@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-03T07:21:38+00:00",
+ "fetched_at": "2026-12-04T14:51:46+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,36 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000pgS7VIAU",
+   "title": "Transport Assessment Addendum Note - Appendix A-C",
+   "category": "Supporting Document",
+   "date": "2026-12-04",
+   "published": "2026-12-04",
+   "ext": "pdf",
+   "size": 6861804,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000pgS7VIAU"
+  },
+  {
+   "id": "068Tv00000pgFAMIA2",
+   "title": "Transport Assessment Addendum Note - APPENDIX D",
+   "category": "Supporting Document",
+   "date": "2026-12-04",
+   "published": "2026-12-04",
+   "ext": "pdf",
+   "size": 7229553,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000pgFAMIA2"
+  },
+  {
+   "id": "068Tv00000pgLFhIAM",
+   "title": "Cover Letter to accompany - Transport Assessment Addendum Note",
+   "category": "Correspondence",
+   "date": "2026-12-04",
+   "published": "2026-12-04",
+   "ext": "pdf",
+   "size": 698058,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000pgLFhIAM"
+  },
   {
    "id": "068Tv00000pQ8RNIA0",
    "title": "Representation",
@@ -3592,6 +3622,6 @@
     "mentions_application": false
    }
   ],
-  "meetings_checked": "2026-12-03T07:21:38+00:00"
+  "meetings_checked": "2026-12-04T14:51:46+00:00"
  }
 }
