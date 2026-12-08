@@ -1,5 +1,33 @@
 [
  {
+  "fetched_at": "2026-12-08T18:30:29+00:00",
+  "summary_pt": "Nenhum documento novo. +2 comentário(s) públicos (total 3640). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "No new documents. +2 public comment(s) (total 3640). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [],
+   "removed_documents": [],
+   "comments_total": 3640,
+   "comments_delta": 2,
+   "stance_delta": {
+    "Object": 2
+   }
+  }
+ },
+ {
   "fetched_at": "2026-12-04T14:51:46+00:00",
   "summary_pt": "3 documento(s) novo(s). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "3 new document(s). Not yet decided; no committee date published on the register.",
