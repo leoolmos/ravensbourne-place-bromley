@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-09T20:59:09+00:00",
+ "fetched_at": "2026-12-10T22:48:06+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,176 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000q5MbRIAU",
+   "title": "CA_6097 - Drawing Register Issue Sheet",
+   "category": "Supporting Document",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "xlsx",
+   "size": 69925,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q5MbRIAU"
+  },
+  {
+   "id": "068Tv00000q4udkIAA",
+   "title": "CA6097_PL019 - Farnborough Common - Farnborough Park Bus Stop",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 1174935,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q4udkIAA"
+  },
+  {
+   "id": "068Tv00000q4yUPIAY",
+   "title": "CA6097_PL018 - Bromley Common - Southlands Road Bus Stop",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 1488584,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q4yUPIAY"
+  },
+  {
+   "id": "068Tv00000q5G1UIAU",
+   "title": "CA6097_PL017 - Bromley Common & Crown Lane Puffin Crossing - General Arrangement Plan",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 1412823,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q5G1UIAU"
+  },
+  {
+   "id": "068Tv00000q4pEHIAY",
+   "title": "CA6097_PL016 A - Hayes Lane Bus Lane & Junction Designs (reduced)",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 5416343,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q4pEHIAY"
+  },
+  {
+   "id": "068Tv00000q5BhgIAE",
+   "title": "CA6097_PL015 A - Swept Path Analysis Hayes Lane Bromley FC Access Phase 1b - Refuse Vehicle",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 1815998,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q5BhgIAE"
+  },
+  {
+   "id": "068Tv00000q5FuyIAE",
+   "title": "CA6097_PL014 A - Swept Path Analysis Mead Way Access Phase 1b - Refuse Vehicle",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 1116252,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q5FuyIAE"
+  },
+  {
+   "id": "068Tv00000q4vQ7IAI",
+   "title": "CA6097_PL013 A - Swept Path Analysis Phase 1a - Refuse Vehicle (reduced)",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 8911207,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q4vQ7IAI"
+  },
+  {
+   "id": "068Tv00000q54ORIAY",
+   "title": "CA6097_PL012 A - Swept Path Analysis Phase 1a & 1b - Fire Appliance (reduced)",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 18723882,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q54ORIAY"
+  },
+  {
+   "id": "068Tv00000q5LXMIA2",
+   "title": "CA6097_PL009 A - Proposed Bromley Common Toucan Crossing - General Arrangement Plan",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 2492897,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q5LXMIA2"
+  },
+  {
+   "id": "068Tv00000q4tjFIAQ",
+   "title": "CA6097_PL005 A - Hayes Lane & Hayes Road Improvements - General Arrangement Plan",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 437650,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q4tjFIAQ"
+  },
+  {
+   "id": "068Tv00000q506PIAQ",
+   "title": "CA6097_PL004 A - Hayes Lane & Bromley FC Access - General Arrangement Plan",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 1940878,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q506PIAQ"
+  },
+  {
+   "id": "068Tv00000q5MpyIAE",
+   "title": "CA6097_PL003 A - Hayes Lane & Mead Way Access - General Arrangement Plan",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 2004941,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q5MpyIAE"
+  },
+  {
+   "id": "068Tv00000q4slbIAA",
+   "title": "CA6097_PL002 A - Proposed Hayes Lane Secondary Access - General Arrangement Plan",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 3910193,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q4slbIAA"
+  },
+  {
+   "id": "068Tv00000q56eoIAA",
+   "title": "CA6097_PL001 A - Proposed Hayes Lane Primary Access - General Arrangement Plan",
+   "category": "Drawing",
+   "date": "2026-12-10",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 5549324,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q56eoIAA"
+  },
+  {
+   "id": "068Tv00000q3PLpIAM",
+   "title": "KBG- Transport_Objection Dec",
+   "category": "Representation",
+   "date": "2026-12-09",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 50322,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q3PLpIAM"
+  },
+  {
+   "id": "068Tv00000q3IAeIAM",
+   "title": "KBG- Air Quality Nov",
+   "category": "Representation",
+   "date": "2026-12-09",
+   "published": "2026-12-10",
+   "ext": "pdf",
+   "size": 46862,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q3IAeIAM"
+  },
   {
    "id": "068Tv00000pgS7VIAU",
    "title": "Transport Assessment Addendum Note - Appendix A-C",
@@ -3554,9 +3724,9 @@
   }
  ],
  "comments": {
-  "total": 3641,
+  "total": 3644,
   "by_stance": {
-   "Object": 2540,
+   "Object": 2543,
    "Support": 1070,
    "Representation": 30,
    "Neutral": 1
@@ -3593,11 +3763,11 @@
     "Representation": 1
    },
    "2026-12": {
-    "Object": 3
+    "Object": 6
    }
   },
-  "last_comment_date": "2026-12-09",
-  "last_7_days": 3
+  "last_comment_date": "2026-12-10",
+  "last_7_days": 6
  },
  "committee": {
   "name": "Development Control Committee",
