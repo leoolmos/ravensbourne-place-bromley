@@ -1,5 +1,94 @@
 [
  {
+  "fetched_at": "2026-12-11T23:35:22+00:00",
+  "summary_pt": "6 documento(s) novo(s). +1 comentário(s) públicos (total 3645). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "6 new document(s). +1 public comment(s) (total 3645). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000q9FWgIAM",
+     "title": "M4(3) 2B4P Type 03 - SK-WC-2B4P-03",
+     "category": "Drawing",
+     "date": "2026-12-08",
+     "published": "2026-12-11",
+     "ext": "pdf",
+     "size": 76298,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q9FWgIAM"
+    },
+    {
+     "id": "068Tv00000q9amMIAQ",
+     "title": "M4(3) 2B4P Type 02 - M4(3)-2B4P-02",
+     "category": "Drawing",
+     "date": "2026-12-08",
+     "published": "2026-12-11",
+     "ext": "pdf",
+     "size": 76386,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q9amMIAQ"
+    },
+    {
+     "id": "068Tv00000q9lY1IAI",
+     "title": "M4(3) 2B4P Type 01 - SK-WC-2B4P-01",
+     "category": "Drawing",
+     "date": "2026-12-08",
+     "published": "2026-12-11",
+     "ext": "pdf",
+     "size": 75632,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q9lY1IAI"
+    },
+    {
+     "id": "068Tv00000q9UtrIAE",
+     "title": "M4(3) 1B2P Type 01 - SK-WC-1B2P-01",
+     "category": "Drawing",
+     "date": "2026-12-08",
+     "published": "2026-12-11",
+     "ext": "pdf",
+     "size": 71809,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q9UtrIAE"
+    },
+    {
+     "id": "068Tv00000q9nRlIAI",
+     "title": "01276B-M4(3)-Schedule",
+     "category": "Supporting Document",
+     "date": "2026-12-08",
+     "published": "2026-12-11",
+     "ext": "pdf",
+     "size": 71653,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q9nRlIAI"
+    },
+    {
+     "id": "068Tv00000q94jCIAQ",
+     "title": "Urban Greening Factor-Detailed Area",
+     "category": "Other",
+     "date": "2026-12-07",
+     "published": "2026-12-11",
+     "ext": "pdf",
+     "size": 2373049,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000q94jCIAQ"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3645,
+   "comments_delta": 1,
+   "stance_delta": {
+    "Object": 1
+   }
+  }
+ },
+ {
   "fetched_at": "2026-12-10T22:48:06+00:00",
   "summary_pt": "17 documento(s) novo(s). +3 comentário(s) públicos (total 3644). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "17 new document(s). +3 public comment(s) (total 3644). Not yet decided; no committee date published on the register.",
