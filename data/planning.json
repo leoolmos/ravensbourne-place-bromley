@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-16T02:23:57+00:00",
+ "fetched_at": "2026-12-16T17:18:18+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,36 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000qSqXCIA0",
+   "title": "CA6097_SK006 - Hayes Lane Bus Lane & Junction Designs",
+   "category": "Supporting Document",
+   "date": "2026-12-15",
+   "published": "2026-12-16",
+   "ext": "pdf",
+   "size": 3748819,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qSqXCIA0"
+  },
+  {
+   "id": "068Tv00000qSi0DIAS",
+   "title": "BMD.24.0013.RPE.IA.002.A. Biodiversity Net Gain Plan",
+   "category": "Supporting Document",
+   "date": "2026-12-15",
+   "published": "2026-12-16",
+   "ext": "pdf",
+   "size": 35201235,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qSi0DIAS"
+  },
+  {
+   "id": "068Tv00000qSsSXIA0",
+   "title": "333102428 RG-LD-94-02 P2 Urban Greening Factor-Detailed Area-A3",
+   "category": "Supporting Document",
+   "date": "2026-12-15",
+   "published": "2026-12-16",
+   "ext": "pdf",
+   "size": 2373049,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qSsSXIA0"
+  },
   {
    "id": "068Tv00000q9FWgIAM",
    "title": "M4(3) 2B4P Type 03 - SK-WC-2B4P-03",
@@ -3784,9 +3814,9 @@
   }
  ],
  "comments": {
-  "total": 3655,
+  "total": 3657,
   "by_stance": {
-   "Object": 2554,
+   "Object": 2556,
    "Support": 1070,
    "Representation": 30,
    "Neutral": 1
@@ -3823,11 +3853,11 @@
     "Representation": 1
    },
    "2026-12": {
-    "Object": 17
+    "Object": 19
    }
   },
-  "last_comment_date": "2026-12-15",
-  "last_7_days": 15
+  "last_comment_date": "2026-12-16",
+  "last_7_days": 14
  },
  "committee": {
   "name": "Development Control Committee",

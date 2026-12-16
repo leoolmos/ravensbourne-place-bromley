@@ -1,5 +1,64 @@
 [
  {
+  "fetched_at": "2026-12-16T17:18:18+00:00",
+  "summary_pt": "3 documento(s) novo(s). +2 comentário(s) públicos (total 3657). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "3 new document(s). +2 public comment(s) (total 3657). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000qSqXCIA0",
+     "title": "CA6097_SK006 - Hayes Lane Bus Lane & Junction Designs",
+     "category": "Supporting Document",
+     "date": "2026-12-15",
+     "published": "2026-12-16",
+     "ext": "pdf",
+     "size": 3748819,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qSqXCIA0"
+    },
+    {
+     "id": "068Tv00000qSi0DIAS",
+     "title": "BMD.24.0013.RPE.IA.002.A. Biodiversity Net Gain Plan",
+     "category": "Supporting Document",
+     "date": "2026-12-15",
+     "published": "2026-12-16",
+     "ext": "pdf",
+     "size": 35201235,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qSi0DIAS"
+    },
+    {
+     "id": "068Tv00000qSsSXIA0",
+     "title": "333102428 RG-LD-94-02 P2 Urban Greening Factor-Detailed Area-A3",
+     "category": "Supporting Document",
+     "date": "2026-12-15",
+     "published": "2026-12-16",
+     "ext": "pdf",
+     "size": 2373049,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qSsSXIA0"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3657,
+   "comments_delta": 2,
+   "stance_delta": {
+    "Object": 2
+   }
+  }
+ },
+ {
   "fetched_at": "2026-12-16T02:23:57+00:00",
   "summary_pt": "Nenhum documento novo. +5 comentário(s) públicos (total 3655). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "No new documents. +5 public comment(s) (total 3655). Not yet decided; no committee date published on the register.",
