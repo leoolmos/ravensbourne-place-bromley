@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-15T01:48:02+00:00",
+ "fetched_at": "2026-12-16T02:23:57+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -3784,9 +3784,9 @@
   }
  ],
  "comments": {
-  "total": 3650,
+  "total": 3655,
   "by_stance": {
-   "Object": 2549,
+   "Object": 2554,
    "Support": 1070,
    "Representation": 30,
    "Neutral": 1
@@ -3823,11 +3823,11 @@
     "Representation": 1
    },
    "2026-12": {
-    "Object": 12
+    "Object": 17
    }
   },
-  "last_comment_date": "2026-12-14",
-  "last_7_days": 11
+  "last_comment_date": "2026-12-15",
+  "last_7_days": 15
  },
  "committee": {
   "name": "Development Control Committee",
