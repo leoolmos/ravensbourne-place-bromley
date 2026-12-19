@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-18T12:49:54+00:00",
+ "fetched_at": "2026-12-19T12:11:50+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,16 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000qdroCIAQ",
+   "title": "Updated Daylight and Sunlight Assessment",
+   "category": "Supporting Document",
+   "date": "2026-12-18",
+   "published": "2026-12-18",
+   "ext": "pdf",
+   "size": 108646973,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qdroCIAQ"
+  },
   {
    "id": "068Tv00000qSqXCIA0",
    "title": "CA6097_SK006 - Hayes Lane Bus Lane & Junction Designs",
@@ -3814,9 +3824,9 @@
   }
  ],
  "comments": {
-  "total": 3659,
+  "total": 3664,
   "by_stance": {
-   "Object": 2558,
+   "Object": 2563,
    "Support": 1070,
    "Representation": 30,
    "Neutral": 1
@@ -3853,11 +3863,11 @@
     "Representation": 1
    },
    "2026-12": {
-    "Object": 21
+    "Object": 26
    }
   },
-  "last_comment_date": "2026-12-17",
-  "last_7_days": 15
+  "last_comment_date": "2026-12-18",
+  "last_7_days": 19
  },
  "committee": {
   "name": "Development Control Committee",

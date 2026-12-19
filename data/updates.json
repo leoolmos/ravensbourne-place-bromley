@@ -1,5 +1,44 @@
 [
  {
+  "fetched_at": "2026-12-19T12:11:50+00:00",
+  "summary_pt": "1 documento(s) novo(s). +5 comentário(s) públicos (total 3664). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "1 new document(s). +5 public comment(s) (total 3664). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000qdroCIAQ",
+     "title": "Updated Daylight and Sunlight Assessment",
+     "category": "Supporting Document",
+     "date": "2026-12-18",
+     "published": "2026-12-18",
+     "ext": "pdf",
+     "size": 108646973,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qdroCIAQ"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3664,
+   "comments_delta": 5,
+   "stance_delta": {
+    "Object": 5
+   }
+  }
+ },
+ {
   "fetched_at": "2026-12-18T12:49:54+00:00",
   "summary_pt": "Nenhum documento novo. +2 comentário(s) públicos (total 3659). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "No new documents. +2 public comment(s) (total 3659). Not yet decided; no committee date published on the register.",
