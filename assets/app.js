@@ -35,7 +35,8 @@ const STR = {
     k_units: 'Apartamentos', k_storeys: 'Andares', k_area: 'Área (aprox.)', k_homes: 'Imóveis', k_mix: 'Mix', k_nia_total: 'Área útil total',
     yes: 'Sim', no: 'Não', ground: 'Térreo', level_n: n => n === 0 ? 'Térreo' : `${n}º andar`,
     same_type: (n, ht) => `${n} imóveis com a tipologia ${ht}`,
-    see_sheet: 'Ver prancha original', copy_link: 'Copiar link', copied: 'Link copiado', show_same: 'Ver mesma tipologia',
+    see_sheet: 'Ver prancha original', copy_link: 'Copiar link', copied: 'Link copiado', tab_link: 'Copiar link desta aba', see_above: 'ver “O que mudou” acima',
+    m43_plan: 'Layout para cadeirante', k_layout: 'Layout M4(3)', what_changed: d => `O que mudou · ${d}`, show_same: 'Ver mesma tipologia',
     approx: 'Posição aproximada: este plot está no Plot Schedule mas não tem etiqueta nas plantas; foi colocado entre os vizinhos de numeração.',
     back_block: '← voltar ao prédio',
     occ: (b, p) => `${b} quarto${b > 1 ? 's' : ''} · ${p} pessoa${p > 1 ? 's' : ''}`,
@@ -91,7 +92,8 @@ const STR = {
     k_units: 'Apartments', k_storeys: 'Storeys', k_area: 'Area (approx.)', k_homes: 'Homes', k_mix: 'Mix', k_nia_total: 'Total NIA',
     yes: 'Yes', no: 'No', ground: 'Ground', level_n: n => n === 0 ? 'Ground floor' : `Level ${n}`,
     same_type: (n, ht) => `${n} homes share housetype ${ht}`,
-    see_sheet: 'Open original drawing', copy_link: 'Copy link', copied: 'Link copied', show_same: 'Show same housetype',
+    see_sheet: 'Open original drawing', copy_link: 'Copy link', copied: 'Link copied', tab_link: 'Copy link to this tab', see_above: 'see “What changed” above',
+    m43_plan: 'Wheelchair layout', k_layout: 'M4(3) layout', what_changed: d => `What changed · ${d}`, show_same: 'Show same housetype',
     approx: 'Approximate position: this plot is in the Plot Schedule but is not labelled on the drawings; it was placed between its numbered neighbours.',
     back_block: '← back to block',
     occ: (b, p) => `${b} bed · ${p} person`,
@@ -136,7 +138,8 @@ const TYP = { 'Detached': '#7c3aed', 'Semi-Detached': '#0ea5e9', 'End Terrace': 
 const PH = { '1': '#4f6bd8', '2': '#f2b84b', '3': '#e57373', '4': '#9c7ad1' };
 const AFFORDABLE = ['Low-Cost Rent', 'Intermediate'];
 
-const S = { mode: 'beds', hidden: { beds: new Set(), tenure: new Set(), type: new Set(), price: new Set() }, sel: null };
+const TABS = ['explore', 'prices', 'phases', 'updates', 'list'];
+const S = { tab: 'explore', mode: 'beds', hidden: { beds: new Set(), tenure: new Set(), type: new Set(), price: new Set() }, sel: null };
 let D, map, layers = {}, markers = new Map(), selRing, sun = null;
 // price estimates live in assets/prices.js (window.Prices); every call goes through PX so that a missing
 // module, data that has not arrived yet or an error in it never breaks the rest of the app
@@ -155,6 +158,8 @@ const imgKey = k => k ? k.replace(':', '-') : null;
 const elevSrc = k => k ? `assets/units/elev/${imgKey(k)}.jpg` : null;
 const planSrc = k => k ? `assets/units/plan/${imgKey(k)}.jpg` : null;
 const planHD = k => k ? `assets/units/plan-hd/${imgKey(k)}.jpg` : null;
+// "M4(3)-2B4P-Type 01" -> image key "m43:2B4P-01" (assets/units/plan/m43-2B4P-01.jpg)
+const m43Key = u => { const m = /(\dB\dP)-Type (\d+)/.exec(u.layout || ''); return m ? `m43:${m[1]}-${m[2].padStart(2, '0')}` : null; };
 const docUrl = id => `https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/${id}`;
 const occParts = o => { const m = /^(\d+)B(\d+)P$/.exec(o || ''); return m ? [+m[1], +m[2]] : null; };
 const occLabel = o => { const p = occParts(o); return p ? t('occ', p[0], p[1]) : (o || '—'); };
@@ -424,7 +429,7 @@ function closeDetail() {
   if (S.sel && S.sel.type === 'b') { const id = S.sel.id; S.sel = null; const m = markers.get(id); m && m.setIcon(blockIcon(D.blockById.get(id))); }
   S.sel = null; map && map.removeLayer(selRing);
   sun?.setFocus(null);
-  setHash('');
+  setHash(tabHash(S.tab));
 }
 function refreshDetail() {
   if (!S.sel || !$('#detail').classList.contains('open')) return;
@@ -485,11 +490,12 @@ function showBlock(b, unitId) {
     const body = `
       <p style="margin:0 0 10px"><a href="#" data-back="${b.id}" onclick="return false">${t('back_block')}</a></p>
       ${PX('houseCard', u) || ''}
-      <div class="figs">${fig(planSrc(b.img), t('floorplans_lvl'), planHD(b.img))}${fig(elevSrc(b.img), t('elevation'))}</div>
+      <div class="figs">${u.layout ? fig(planSrc(m43Key(u)), `${t('m43_plan')} · ${u.layout.replace('M4(3)-', '')}`, planHD(m43Key(u))) : ''}${fig(planSrc(b.img), t('floorplans_lvl'), planHD(b.img))}${fig(elevSrc(b.img), t('elevation'))}</div>
       ${kvRows([
         [t('k_block'), esc(b.name)], [t('k_level'), u.level != null ? t('level_n', u.level) : null],
         [t('k_occ'), occLabel(u.occupancy)], [t('k_nia'), u.nia ? `${u.nia} m² <span class="muted">(${nf(Math.round(u.nia * 10.7639))} sq ft)</span>` : null],
         [t('k_tenure'), esc(tm('tenure_long', u.tenure))], [t('k_parking'), u.parking], [t('k_access'), esc(tm('acc', u.accessibility))],
+        [t('k_layout'), u.layout ? `<a href="${docUrl(u.layout_doc)}" target="_blank" rel="noopener">${esc(u.layout)} ↗</a>` : null],
         [t('k_parcel'), esc(u.parcel)], [t('k_phase'), t('phase_n', u.phase)],
       ])}
       <div class="btn-row"><button class="btn" data-sheet="${b.sheet}">${t('see_sheet')}</button><button class="btn" data-copy>${t('copy_link')}</button></div>`;
@@ -739,12 +745,20 @@ function renderUpdates() {
       ? `<div class="tl-item ${e.cls}"><div class="when">${fmtDate(e.date)}</div><div class="what">${esc(e.title)}</div>${e.doc ? `<ul class="doc-list">${docItem(e.doc)}</ul>` : ''}</div>`
       : `<div class="tl-item"><div class="when">${fmtDate(e.date)}</div><div>${t('docs_published', e.docs.length)}</div>
           <details><summary>${esc(e.docs.slice(0, 2).map(d => d.title).join(' · ').slice(0, 90))}${e.docs.length > 2 ? '…' : ''}</summary><ul class="doc-list">${e.docs.map(docItem).join('')}</ul></details></div>`).join('');
+  const noteOf = u => LANG === 'pt' ? (u.note_pt || u.note_en) : (u.note_en || u.note_pt);
+  const paras = txt => String(txt).split('\n').map(x => `<p>${esc(x)}</p>`).join('');
+  const featured = D.updates.find(noteOf);
+  const changes = featured ? `<section id="what-changed">
+      <h4 class="sec-title">${t('what_changed', fmtDate(featured.fetched_at))}</h4>
+      <div class="changes-card">${paras(noteOf(featured)).replace('<p>', '<p class="lead">')}</div>
+    </section>` : '';
   const log = D.updates.length ? D.updates.map(u => {
     const nd = u.changes?.new_documents || [];
     return `<div class="log-entry">
       <div class="when">${fmtDateTime(u.fetched_at)}</div>
       <p>${esc(LANG === 'pt' ? u.summary_pt : u.summary_en)}</p>
-      ${(u.note_pt || u.note_en) ? `<div class="analyst"><b>${t('analyst')}:</b> ${esc(LANG === 'pt' ? (u.note_pt || u.note_en) : (u.note_en || u.note_pt))}</div>` : ''}
+      ${noteOf(u) ? (u === featured ? `<div class="analyst"><b>${t('analyst')}:</b> <a href="#t=updates" data-jump="what-changed">${t('see_above')}</a></div>`
+        : `<div class="analyst"><b>${t('analyst')}:</b> ${paras(noteOf(u))}</div>`) : ''}
       ${nd.length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer;color:var(--accent)">${t('new_docs', nd.length)}</summary><ul class="doc-list">${nd.map(docItem).join('')}</ul></details>` : ''}
     </div>`;
   }).join('') : `<p class="muted">${t('log_empty')}</p>`;
@@ -768,6 +782,7 @@ function renderUpdates() {
         <div class="btn-row"><a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">${t('open_register')} ↗</a></div>
       </div>
     </section>
+    ${changes}
     <section>
       <h4 class="sec-title">${t('when_decided')}</h4>
       <div class="card">
@@ -812,6 +827,7 @@ function renderUpdates() {
     $('#doc-list').innerHTML = list.slice(0, limit).map(docItem).join('');
     $('#doc-more').classList.toggle('hidden', list.length <= limit);
   };
+  $$('#tab-updates [data-jump]').forEach(l => l.addEventListener('click', e => { e.preventDefault(); $('#' + l.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
   $('#doc-q').addEventListener('input', () => { limit = 30; renderDocs(); });
   $('#doc-cat').addEventListener('change', () => { limit = 30; renderDocs(); });
   $('#doc-more').addEventListener('click', () => { limit += 50; renderDocs(); });
@@ -849,10 +865,15 @@ function renderList() {
 }
 
 /* ---------------- tabs / i18n / theme ---------------- */
+// each tab has its own link (#t=updates, …); the hash keeps a selected home/block/phase while its detail is open
+const tabHash = name => name && name !== 'explore' ? `t=${name}` : '';
+const tabUrl = name => location.href.split('#')[0] + `#t=${name}`;
 function switchTab(name) {
-  $$('#tabs button').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
-  if (!$('#tab-' + name)) return;
-  ['explore', 'prices', 'phases', 'updates', 'list'].forEach(n => $('#tab-' + n).classList.toggle('hidden', n !== name));
+  if (!TABS.includes(name)) return;
+  S.tab = name;
+  $$('#tabs [data-tab]').forEach(b => { b.classList.toggle('active', b.dataset.tab === name); b.toggleAttribute('aria-current', b.dataset.tab === name); });
+  TABS.forEach(n => $('#tab-' + n).classList.toggle('hidden', n !== name));
+  if (!$('#detail').classList.contains('open')) setHash(tabHash(name));
   if (name === 'prices') PX('renderTab', $('#tab-prices'));
   if (name === 'updates' && D.updates[0]) { store.set('rp-seen-update', D.updates[0].fetched_at); updatesBadge(); }
   const sb = $('#sidebar'); if (sb.classList.contains('collapsed')) sb.classList.remove('collapsed');
@@ -861,6 +882,7 @@ function applyLang() {
   document.documentElement.lang = LANG === 'pt' ? 'pt-BR' : 'en';
   $$('[data-t]').forEach(el => { el.textContent = t(el.dataset.t); });
   $$('[data-tp]').forEach(el => { el.placeholder = t(el.dataset.tp); });
+  $$('[data-ta]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.ta)); el.title = t(el.dataset.ta); });
   $$('#lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
   $('#map-hint').textContent = t('hint');
   $$('#base-seg button').forEach(b => { b.textContent = t(b.dataset.b === 'map' ? 'map' : 'satellite'); });
@@ -886,6 +908,8 @@ let hashLock = false;
 function setHash(h) { hashLock = true; history.replaceState(null, '', h ? '#' + h : location.pathname + location.search); setTimeout(() => { hashLock = false; }, 0); }
 function readHash() {
   if (hashLock) return;
+  const bare = location.hash.slice(1);
+  if (TABS.includes(bare)) { switchTab(bare); return; }
   const m = /^#(h|b|p|t)=(.+)$/.exec(location.hash);
   if (!m) return;
   const v = decodeURIComponent(m[2]);
@@ -992,7 +1016,21 @@ function initPrices() {
 
 /* ---------------- wiring ---------------- */
 function initUI() {
-  $$('#tabs button').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+  $$('#tabs [data-tab]').forEach(b => b.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;   // open in a new tab: let the browser follow the link
+    e.preventDefault(); switchTab(b.dataset.tab);
+  }));
+  $('#tab-link').addEventListener('click', () => {
+    const btn = $('#tab-link'), url = tabUrl(S.tab);
+    const done = ok => {
+      btn.querySelector('.tip')?.remove();
+      btn.classList.toggle('done', ok);
+      btn.insertAdjacentHTML('beforeend', `<span class="tip">${esc(ok ? t('copied') : url)}</span>`);
+      clearTimeout(btn._t); btn._t = setTimeout(() => { btn.classList.remove('done'); btn.querySelector('.tip')?.remove(); }, ok ? 1600 : 5000);
+    };
+    if (navigator.share && matchMedia('(pointer: coarse)').matches) { navigator.share({ title: document.title, url }).catch(() => {}); return; }
+    (navigator.clipboard ? navigator.clipboard.writeText(url) : Promise.reject()).then(() => done(true), () => done(false));
+  });
   $$('#mode-seg button').forEach(b => b.addEventListener('click', () => {
     if (b.disabled) return;
     S.mode = b.dataset.mode;

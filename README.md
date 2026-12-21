@@ -16,10 +16,12 @@ Hayes Farm / Rookery Estates, Bromley. Pedido de planejamento **26/02199/OUT** n
   - a ficha: quartos e pessoas, tipo, housetype, tenure, área (GIA ou NIA), vagas, acessibilidade,
     parcela e prancha;
   - as **fachadas** e a **planta**, em alta resolução e com zoom;
-  - para os 9 prédios (A–G2), a lista de apartamentos por andar, com a área útil de cada um.
+  - para os 9 prédios (A–G2), a lista de apartamentos por andar, com a área útil de cada um;
+  - nas 40 unidades para cadeirante (M4(3)), o layout-tipo da unidade (M4(3) Units Schedule, dez/2026).
 - **Fases 1–4**, vetorizadas do *Illustrative Phasing Strategy*, com o cronograma indicativo
   2028–2049 (ES, Cap. C). Mostra também as parcelas da Fase 1 (R-S01 … R-S15).
-- **Atualizações**: o status do pedido, as datas-chave, as próximas reuniões do Development Control
+- **Atualizações**: o status do pedido, o resumo do que mudou (cartão *O que mudou*, a partir da nota de
+  análise mais recente), as datas-chave, as próximas reuniões do Development Control
   Committee (com a pauta checada) e o histórico de cada *fetch*. Inclui ainda uma linha do tempo dos
   documentos, um gráfico dos comentários públicos e a lista dos 332+ documentos com link direto.
 - **☀ Sol — trajetória do sol ao longo do ano**: botão no mapa que abre uma timeline com ▶ play.
@@ -45,8 +47,13 @@ Hayes Farm / Rookery Estates, Bromley. Pedido de planejamento **26/02199/OUT** n
   - na aba *Preços*: como funciona, precisão, prêmio de imóvel novo, tabela por tipo e quartos,
     gráfico de £/m², vendas e anúncios da região, imóveis novos da Berkeley à venda, premissas de
     custo e fontes. **É uma estimativa indicativa, não uma avaliação nem oferta.**
-- Busca por plot ou prédio, cores por quartos, tenure, tipo ou preço, filtros, lista completa, links
-  compartilháveis (`#h=R-S12_034`, `#b=blk:E`, `#p=2`, `#t=updates`, `#t=prices`) e PT/EN. Funciona no celular.
+- Busca por plot ou prédio, cores por quartos, tenure, tipo ou preço, filtros, lista completa e PT/EN.
+  Funciona no celular.
+- **Links diretos**: cada aba tem o seu link, que aparece na barra de endereço ao trocar de aba; o botão 🔗 ao lado
+  das abas copia o link (no celular, abre o menu de compartilhar).
+  - abas: `#t=explore`, `#t=prices`, `#t=phases`, `#t=updates`, `#t=list` (também `#updates`, `#prices` etc.);
+  - casa ou apartamento `#h=R-S12_034`, prédio `#b=blk:E`, fase `#p=2`.
+  Com uma ficha aberta, o link é o da ficha; ao fechá-la, volta a ser o da aba.
 
 ## Atualizar os dados do registro
 
@@ -55,6 +62,9 @@ pip install requests
 python3 scripts/fetch_planning.py                         # busca e registra o que mudou
 python3 scripts/fetch_planning.py --note-pt "…" --note-en "…"   # com nota de análise
 ```
+
+A nota de análise mais recente aparece no cartão *O que mudou*, no topo da aba Atualizações. Uma quebra de linha
+(`\n`) na nota vira um novo parágrafo.
 
 O script lê, pela API do próprio portal:
 - o registro do pedido (status, datas, decisão);
@@ -149,6 +159,7 @@ Para refazer os dados e os tiles: `python3 scripts/build_data.py && python3 scri
 
 Todos os dados e desenhos vêm dos documentos públicos do pedido 26/02199/OUT no registro de Bromley:
 - Phase 1 Plot Schedule Rev P2 e Phase 1 Apartments Schedule (out/2026);
+- M4(3) Units Schedule e os 4 layouts-tipo M4(3) (dez/2026, `scripts/source/m43_schedule_2026-12.json`);
 - Ground Floor Plans 1–12, Phase 1A/1B Site Plans e Development Parcel Plan;
 - desenhos de cada house type e de cada prédio;
 - ES Vol 1 Cap. C e Vol 2 Apêndice C4 (Illustrative Phasing Strategy);

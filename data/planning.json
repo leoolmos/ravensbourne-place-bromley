@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-20T12:20:39+00:00",
+ "fetched_at": "2026-12-21T13:12:08+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,26 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000qlvGEIAY",
+   "title": "Tree Protection Plan REV 3",
+   "category": "Other",
+   "date": "2026-12-18",
+   "published": "2026-12-21",
+   "ext": "pdf",
+   "size": 8118295,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qlvGEIAY"
+  },
+  {
+   "id": "068Tv00000qlagWIAQ",
+   "title": "Arboricultural Impact Assessment REV3",
+   "category": "Other",
+   "date": "2026-12-18",
+   "published": "2026-12-21",
+   "ext": "pdf",
+   "size": 23811946,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qlagWIAQ"
+  },
   {
    "id": "068Tv00000qdroCIAQ",
    "title": "Updated Daylight and Sunlight Assessment",
@@ -3893,8 +3913,15 @@
     "url": "https://cds.bromley.gov.uk/ieListDocuments.aspx?CId=133&MId=8317&Ver=4",
     "agenda_published": false,
     "mentions_application": false
+   },
+   {
+    "date": "2027-03-11",
+    "time": "7.30 pm",
+    "url": "https://cds.bromley.gov.uk/ieListDocuments.aspx?CId=133&MId=8318&Ver=4",
+    "agenda_published": false,
+    "mentions_application": false
    }
   ],
-  "meetings_checked": "2026-12-09T20:59:09+00:00"
+  "meetings_checked": "2026-12-21T13:12:08+00:00"
  }
 }

@@ -4,12 +4,15 @@
 Inputs (scripts/source/):
   map_data.json                      plot schedule (Phase 1 Plot Schedule Rev P2) + label positions on each drawing
   apartments_schedule_2026-10.json   Phase 1 Apartments Schedule (Oct 2026): floor level + NIA per flat
+  m43_schedule_2026-12.json          M4(3) (wheelchair) units schedule (Dec 2026): layout type of each M4(3) flat
   georef.json                        drawing pixel -> British National Grid transforms
   phases.geojson / parcels.geojson   phase areas (Illustrative Phasing Strategy) and Phase 1 parcels (Parcel Plan)
 """
 import json
 import os
 import re
+import sys
+import collections
 import datetime as dt
 
 import numpy as np
@@ -40,6 +43,7 @@ def num(v):
 def main():
     md = json.load(open(os.path.join(SRC, "map_data.json")))
     apts = json.load(open(os.path.join(SRC, "apartments_schedule_2026-10.json")))["units"]
+    m43 = json.load(open(os.path.join(SRC, "m43_schedule_2026-12.json")))
     georef = json.load(open(os.path.join(SRC, "georef.json")))["sheets"]
     panels = md["panel_defs"]
 
@@ -93,6 +97,24 @@ def main():
             h["sheet"] = sheet_of[plot]
         homes.append(h)
 
+    # M4(3) layout type: the schedule lists block/level/size, not plot numbers, but within a block every
+    # M4(3) flat of one size has the same layout. Check the counts per block/level/size against ours.
+    layout_of, want = {}, collections.Counter()
+    for r in m43["rows"]:
+        k = (r["block"], r["occupancy"])
+        if layout_of.setdefault(k, r["layout"]) != r["layout"]:
+            sys.exit(f"M4(3) schedule: two layouts for {k}")
+        want[(r["block"], r["level"], r["occupancy"])] += r["count"]
+    have = collections.Counter((h.get("block"), h.get("level"), h["occupancy"]) for h in homes
+                               if h["kind"] == "apartment" and h["accessibility"] == "M4(3)")
+    if have != want:
+        sys.exit(f"M4(3) schedule does not match the plot schedule: {want - have} / {have - want}")
+    for h in homes:
+        if h["kind"] == "apartment" and h["accessibility"] == "M4(3)":
+            lay = layout_of[(h["block"], h["occupancy"])]
+            h["layout"] = lay
+            h["layout_doc"] = m43["drawings"][lay]
+
     # the three schedule plots never labelled on a drawing: place between their numbered neighbours
     by_id = {h["id"]: h for h in homes}
     for h in homes:
@@ -138,6 +160,7 @@ def main():
         "sources": {
             "plots": "Phase 1 Plot Schedule Rev P2 (16/06/2026) and Phase 1 ground floor plans 1-12 / site plans 1A, 1B (Rev P1)",
             "apartments": "Phase 1 Apartments Schedule (12/10/2026)",
+            "m43": "M4(3) Units Schedule and layout drawings (07/12/2026, published 11/12/2026)",
         },
         "counts": {"homes": len(homes), "located": located,
                    "houses": sum(h["kind"] == "house" for h in homes),

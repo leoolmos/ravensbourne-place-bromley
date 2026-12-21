@@ -1,0 +1,331 @@
+{
+ "_source": "JTP \"01276B_Ravenbourne Place, Bromley M4(3) Units\" (revision date 07/12/2026), published on the Bromley register 11/12/2026, document 068Tv00000q9nRlIAI. Layout drawings: M4(3)-1B2P-Type 01 = 068Tv00000q9UtrIAE, M4(3)-2B4P-Type 01 = 068Tv00000q9lY1IAI, M4(3)-2B4P-Type 02 = 068Tv00000q9amMIAQ, M4(3)-2B4P-Type 03 = 068Tv00000q9FWgIAM. The schedule calls the rented flats in Blocks B and D2 'Affordable Rent'; the plot schedule calls them 'Low-Cost Rent'.",
+ "drawings": {
+  "M4(3)-1B2P-Type 01": "068Tv00000q9UtrIAE",
+  "M4(3)-2B4P-Type 01": "068Tv00000q9lY1IAI",
+  "M4(3)-2B4P-Type 02": "068Tv00000q9amMIAQ",
+  "M4(3)-2B4P-Type 03": "068Tv00000q9FWgIAM"
+ },
+ "rows": [
+  {
+   "block": "A",
+   "level": 0,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "A",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "A",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "A",
+   "level": 1,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "A",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "A",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "A",
+   "level": 2,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "B",
+   "level": 0,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "B",
+   "level": 0,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "B",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "B",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "B",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "B",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "C",
+   "level": 0,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "C",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "C",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "C",
+   "level": 1,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "C",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "C",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "C",
+   "level": 2,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "D1",
+   "level": 0,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "D1",
+   "level": 0,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "D1",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "D1",
+   "level": 1,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 02",
+   "count": 1
+  },
+  {
+   "block": "D1",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "D1",
+   "level": 2,
+   "occupancy": "2B4P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-2B4P-Type 02",
+   "count": 1
+  },
+  {
+   "block": "D2",
+   "level": 0,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "D2",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "D2",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Affordable Rent",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "F",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "F",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "F",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "F",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "F",
+   "level": 3,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "F",
+   "level": 3,
+   "occupancy": "1B2P",
+   "tenure": "Intermediate",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "G1",
+   "level": 0,
+   "occupancy": "1B2P",
+   "tenure": "Private",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "G1",
+   "level": 1,
+   "occupancy": "1B2P",
+   "tenure": "Private",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "G1",
+   "level": 1,
+   "occupancy": "2B4P",
+   "tenure": "Private",
+   "layout": "M4(3)-2B4P-Type 03",
+   "count": 1
+  },
+  {
+   "block": "G1",
+   "level": 2,
+   "occupancy": "1B2P",
+   "tenure": "Private",
+   "layout": "M4(3)-1B2P-Type 01",
+   "count": 1
+  },
+  {
+   "block": "G1",
+   "level": 2,
+   "occupancy": "2B4P",
+   "tenure": "Private",
+   "layout": "M4(3)-2B4P-Type 03",
+   "count": 1
+  }
+ ]
+}

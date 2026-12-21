@@ -1,5 +1,54 @@
 [
  {
+  "fetched_at": "2026-12-21T13:12:08+00:00",
+  "summary_pt": "2 documento(s) novo(s). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "2 new document(s). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000qlvGEIAY",
+     "title": "Tree Protection Plan REV 3",
+     "category": "Other",
+     "date": "2026-12-18",
+     "published": "2026-12-21",
+     "ext": "pdf",
+     "size": 8118295,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qlvGEIAY"
+    },
+    {
+     "id": "068Tv00000qlagWIAQ",
+     "title": "Arboricultural Impact Assessment REV3",
+     "category": "Other",
+     "date": "2026-12-18",
+     "published": "2026-12-21",
+     "ext": "pdf",
+     "size": 23811946,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qlagWIAQ"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3664,
+   "comments_delta": 0,
+   "stance_delta": {}
+  },
+  "note_pt": "Resumo desde 19/11/2026. O pedido continua em análise (status \"Valid\" no registro): sem decisão, sem data de comitê, e o registro segue aberto a comentários.\nA reunião de 10/12 do Development Control Committee teve pauta publicada sem este pedido; a próxima é em 21/01/2027.\nEntraram 34 documentos novos (total 381), quase todos complementos e revisões enviados pela Berkeley.\nTransporte: Transport Assessment Addendum Note com apêndices A–D e carta (04/12); 14 desenhos de acessos e obras viárias (10/12): acessos principal e secundário na Hayes Lane, acessos pela Mead Way e pelo Bromley FC, melhorias na Hayes Lane/Hayes Road, bus lane e cruzamentos na Hayes Lane, travessias toucan e puffin em Bromley Common, pontos de ônibus em Southlands Road e Farnborough Park, e manobras de caminhão de lixo e bombeiros; e mais um desenho da bus lane (SK006, 16/12).\nAcessibilidade: schedule das 40 unidades M4(3) (para cadeirante) e os 4 layouts-tipo (11/12). As 40 unidades batem com o que o app já mostrava; agora a ficha de cada uma traz o seu layout.\nPaisagem e meio ambiente: Landscape and Ecology Management Strategy (26/11), Urban Greening Factor (11/12 e 16/12), Biodiversity Net Gain Plan revisado (16/12), Updated Daylight and Sunlight Assessment (18/12) e Tree Protection Plan e Arboricultural Impact Assessment REV3 (21/12).\nTambém saíram 3 representações, entre elas objeções do Keep Bromley Green sobre transporte e qualidade do ar.\nComentários públicos: 3.636 → 3.664 (+28, todos objeções). O Plot Schedule das casas não mudou.",
+  "note_en": "Summary since 19 Nov 2026. The application is still under consideration (status \"Valid\" on the register): no decision, no committee date, and the register is still open for comments.\nThe 10 Dec Development Control Committee agenda was published without this application; the next meeting is on 21 Jan 2027.\n34 new documents were added (381 in total), nearly all further and revised material from Berkeley.\nTransport: a Transport Assessment Addendum Note with appendices A–D and a cover letter (4 Dec); 14 access and highway drawings (10 Dec): Hayes Lane primary and secondary accesses, the Mead Way and Bromley FC accesses, Hayes Lane/Hayes Road improvements, the Hayes Lane bus lane and junctions, toucan and puffin crossings on Bromley Common, bus stops at Southlands Road and Farnborough Park, and refuse-vehicle and fire-appliance swept paths; plus one more bus-lane drawing (SK006, 16 Dec).\nAccessibility: the schedule of the 40 M4(3) (wheelchair user) flats and their 4 layout types (11 Dec). The 40 flats match what this app already showed; each one now shows its layout.\nLandscape and environment: Landscape and Ecology Management Strategy (26 Nov), Urban Greening Factor (11 and 16 Dec), a revised Biodiversity Net Gain Plan (16 Dec), an Updated Daylight and Sunlight Assessment (18 Dec) and Tree Protection Plan and Arboricultural Impact Assessment REV3 (21 Dec).\n3 representations were also published, including Keep Bromley Green objections on transport and air quality.\nPublic comments: 3,636 → 3,664 (+28, all objections). The house Plot Schedule has not changed."
+ },
+ {
   "fetched_at": "2026-12-19T12:11:50+00:00",
   "summary_pt": "1 documento(s) novo(s). +5 comentário(s) públicos (total 3664). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "1 new document(s). +5 public comment(s) (total 3664). Not yet decided; no committee date published on the register.",

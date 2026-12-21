@@ -39,11 +39,12 @@
   <aside class="sidebar" id="sidebar">
     <div class="grab" id="grab"></div>
     <nav class="tabs" id="tabs">
-      <button data-tab="explore" class="active" data-t="tab_explore">Explorar</button>
-      <button data-tab="prices" data-t="tab_prices">Preços</button>
-      <button data-tab="phases" data-t="tab_phases">Fases</button>
-      <button data-tab="updates"><span data-t="tab_updates">Atualizações</span><span class="badge hidden" id="upd-badge"></span></button>
-      <button data-tab="list" data-t="tab_list">Lista</button>
+      <a href="#t=explore" data-tab="explore" class="active" data-t="tab_explore">Explorar</a>
+      <a href="#t=prices" data-tab="prices" data-t="tab_prices">Preços</a>
+      <a href="#t=phases" data-tab="phases" data-t="tab_phases">Fases</a>
+      <a href="#t=updates" data-tab="updates"><span data-t="tab_updates">Atualizações</span><span class="badge hidden" id="upd-badge"></span></a>
+      <a href="#t=list" data-tab="list" data-t="tab_list">Lista</a>
+      <button class="tab-link" id="tab-link" type="button" aria-label="Copiar link desta aba" data-ta="tab_link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 007.5.5l3-3a5 5 0 00-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 00-7.5-.5l-3 3a5 5 0 007 7l1.7-1.7"/></svg></button>
     </nav>
 
     <!-- EXPLORE -->
