@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-23T13:53:04+00:00",
+ "fetched_at": "2026-12-24T13:57:42+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,26 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000qzyuIIAQ",
+   "title": "LBB Highways comment",
+   "category": "Consultee Comment",
+   "date": "2026-12-23",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 140961,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qzyuIIAQ"
+  },
+  {
+   "id": "068Tv00000r03M3IAI",
+   "title": "26-02199-OUT TfL Spatial Planning comments October 2026",
+   "category": "Consultee Comment",
+   "date": "2026-10-26",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 257155,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r03M3IAI"
+  },
   {
    "id": "068Tv00000qlvGEIAY",
    "title": "Tree Protection Plan REV 3",
@@ -523,6 +543,16 @@
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000mJWINIA4"
   },
   {
+   "id": "068Tv00000mJGQaIAO",
+   "title": "Environment Agency",
+   "category": "Consultee Comment",
+   "date": "2026-10-16",
+   "published": "2026-10-19",
+   "ext": "pdf",
+   "size": 173602,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000mJGQaIAO"
+  },
+  {
    "id": "068Tv00000m0dgsIAA",
    "title": "Environmental Statement - Chapter H Air Quality",
    "category": "Supporting Document",
@@ -923,6 +953,26 @@
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jmva1IAA"
   },
   {
+   "id": "068Tv00000jhPHTIA2",
+   "title": "Met Police",
+   "category": "Consultee Comment",
+   "date": "2026-07-31",
+   "published": "2026-09-09",
+   "ext": "pdf",
+   "size": 251144,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jhPHTIA2"
+  },
+  {
+   "id": "068Tv00000jc81AIAQ",
+   "title": "Forestry Commission",
+   "category": "Consultee Comment",
+   "date": "2026-09-08",
+   "published": "2026-09-08",
+   "ext": "pdf",
+   "size": 172545,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jc81AIAQ"
+  },
+  {
    "id": "068Tv00000jWYKxIAO",
    "title": "Attachment to email from Keep Bromley Green - Ecology note",
    "category": "Comment",
@@ -971,6 +1021,16 @@
    "ext": "pdf",
    "size": 791467,
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jAB79IAG"
+  },
+  {
+   "id": "068Tv00000jA28HIAS",
+   "title": "Natural England",
+   "category": "Consultee Comment",
+   "date": "2026-08-28",
+   "published": "2026-09-01",
+   "ext": "pdf",
+   "size": 222985,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jA28HIAS"
   },
   {
    "id": "068Tv00000j9gNyIAI",
@@ -1453,6 +1513,16 @@
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000gsxsZIAQ"
   },
   {
+   "id": "068Tv00000gofrVIAQ",
+   "title": "West Kent Badgers",
+   "category": "Consultee Comment",
+   "date": "2026-07-20",
+   "published": "2026-07-20",
+   "ext": "pdf",
+   "size": 103960,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000gofrVIAQ"
+  },
+  {
    "id": "068Tv00000goqPyIAI",
    "title": "Representation",
    "category": "Representation",
@@ -1463,16 +1533,6 @@
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000goqPyIAI"
   },
   {
-   "id": "068Tv00000govpaIAA",
-   "title": "Representation",
-   "category": "Representation",
-   "date": "2026-07-17",
-   "published": "2026-07-20",
-   "ext": "pdf",
-   "size": 95880,
-   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000govpaIAA"
-  },
-  {
    "id": "068Tv00000goygmIAA",
    "title": "Representation",
    "category": "Representation",
@@ -1481,6 +1541,16 @@
    "ext": "pdf",
    "size": 79024,
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000goygmIAA"
+  },
+  {
+   "id": "068Tv00000govpaIAA",
+   "title": "Representation",
+   "category": "Representation",
+   "date": "2026-07-17",
+   "published": "2026-07-20",
+   "ext": "pdf",
+   "size": 95880,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000govpaIAA"
   },
   {
    "id": "068Tv00000gpDMTIA2",
@@ -1501,6 +1571,16 @@
    "ext": "pdf",
    "size": 3065561,
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000giuCtIAI"
+  },
+  {
+   "id": "068Tv00000gfqQiIAI",
+   "title": "Sport England",
+   "category": "Consultee Comment",
+   "date": "2026-07-16",
+   "published": "2026-07-16",
+   "ext": "pdf",
+   "size": 306548,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000gfqQiIAI"
   },
   {
    "id": "068Tv00000gI8ggIAC",
@@ -3844,9 +3924,9 @@
   }
  ],
  "comments": {
-  "total": 3675,
+  "total": 3678,
   "by_stance": {
-   "Object": 2574,
+   "Object": 2577,
    "Support": 1070,
    "Representation": 30,
    "Neutral": 1
@@ -3883,11 +3963,11 @@
     "Representation": 1
    },
    "2026-12": {
-    "Object": 37
+    "Object": 40
    }
   },
-  "last_comment_date": "2026-12-22",
-  "last_7_days": 20
+  "last_comment_date": "2026-12-24",
+  "last_7_days": 18
  },
  "committee": {
   "name": "Development Control Committee",

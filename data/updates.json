@@ -1,5 +1,114 @@
 [
  {
+  "fetched_at": "2026-12-24T13:57:42+00:00",
+  "summary_pt": "8 documento(s) novo(s). +3 comentário(s) públicos (total 3678). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "8 new document(s). +3 public comment(s) (total 3678). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000qzyuIIAQ",
+     "title": "LBB Highways comment",
+     "category": "Consultee Comment",
+     "date": "2026-12-23",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 140961,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000qzyuIIAQ"
+    },
+    {
+     "id": "068Tv00000r03M3IAI",
+     "title": "26-02199-OUT TfL Spatial Planning comments October 2026",
+     "category": "Consultee Comment",
+     "date": "2026-10-26",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 257155,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r03M3IAI"
+    },
+    {
+     "id": "068Tv00000mJGQaIAO",
+     "title": "Environment Agency",
+     "category": "Consultee Comment",
+     "date": "2026-10-16",
+     "published": "2026-10-19",
+     "ext": "pdf",
+     "size": 173602,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000mJGQaIAO"
+    },
+    {
+     "id": "068Tv00000jhPHTIA2",
+     "title": "Met Police",
+     "category": "Consultee Comment",
+     "date": "2026-07-31",
+     "published": "2026-09-09",
+     "ext": "pdf",
+     "size": 251144,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jhPHTIA2"
+    },
+    {
+     "id": "068Tv00000jc81AIAQ",
+     "title": "Forestry Commission",
+     "category": "Consultee Comment",
+     "date": "2026-09-08",
+     "published": "2026-09-08",
+     "ext": "pdf",
+     "size": 172545,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jc81AIAQ"
+    },
+    {
+     "id": "068Tv00000jA28HIAS",
+     "title": "Natural England",
+     "category": "Consultee Comment",
+     "date": "2026-08-28",
+     "published": "2026-09-01",
+     "ext": "pdf",
+     "size": 222985,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000jA28HIAS"
+    },
+    {
+     "id": "068Tv00000gofrVIAQ",
+     "title": "West Kent Badgers",
+     "category": "Consultee Comment",
+     "date": "2026-07-20",
+     "published": "2026-07-20",
+     "ext": "pdf",
+     "size": 103960,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000gofrVIAQ"
+    },
+    {
+     "id": "068Tv00000gfqQiIAI",
+     "title": "Sport England",
+     "category": "Consultee Comment",
+     "date": "2026-07-16",
+     "published": "2026-07-16",
+     "ext": "pdf",
+     "size": 306548,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000gfqQiIAI"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3678,
+   "comments_delta": 3,
+   "stance_delta": {
+    "Object": 3
+   }
+  }
+ },
+ {
   "fetched_at": "2026-12-22T14:04:57+00:00",
   "summary_pt": "Nenhum documento novo. +11 comentário(s) públicos (total 3675). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "No new documents. +11 public comment(s) (total 3675). Not yet decided; no committee date published on the register.",
