@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-24T13:57:42+00:00",
+ "fetched_at": "2026-12-25T13:51:18+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,56 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000r0eAEIAY",
+   "title": "Representation AM01 attachments",
+   "category": "Representation (Sensitive Data)",
+   "date": "2026-12-24",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 146040,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0eAEIAY"
+  },
+  {
+   "id": "068Tv00000r0dHPIAY",
+   "title": "Representation AM01 attachments",
+   "category": "Representation (Sensitive Data)",
+   "date": "2026-12-24",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 2228863,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0dHPIAY"
+  },
+  {
+   "id": "068Tv00000r0dEAIAY",
+   "title": "Representation AM01 attachments",
+   "category": "Representation (Sensitive Data)",
+   "date": "2026-12-24",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 6526592,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0dEAIAY"
+  },
+  {
+   "id": "068Tv00000r0Y9lIAE",
+   "title": "Representation AM01 attachments",
+   "category": "Representation (Sensitive Data)",
+   "date": "2026-12-24",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 2540958,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0Y9lIAE"
+  },
+  {
+   "id": "068Tv00000r0SxBIAU",
+   "title": "Representation AM01 attachments",
+   "category": "Representation (Sensitive Data)",
+   "date": "2026-12-24",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 2534259,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0SxBIAU"
+  },
   {
    "id": "068Tv00000qzyuIIAQ",
    "title": "LBB Highways comment",
@@ -3924,9 +3974,9 @@
   }
  ],
  "comments": {
-  "total": 3678,
+  "total": 3679,
   "by_stance": {
-   "Object": 2577,
+   "Object": 2578,
    "Support": 1070,
    "Representation": 30,
    "Neutral": 1
@@ -3963,11 +4013,11 @@
     "Representation": 1
    },
    "2026-12": {
-    "Object": 40
+    "Object": 41
    }
   },
   "last_comment_date": "2026-12-24",
-  "last_7_days": 18
+  "last_7_days": 19
  },
  "committee": {
   "name": "Development Control Committee",

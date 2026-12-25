@@ -1,5 +1,84 @@
 [
  {
+  "fetched_at": "2026-12-25T13:51:18+00:00",
+  "summary_pt": "5 documento(s) novo(s). +1 comentário(s) públicos (total 3679). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "5 new document(s). +1 public comment(s) (total 3679). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000r0eAEIAY",
+     "title": "Representation AM01 attachments",
+     "category": "Representation (Sensitive Data)",
+     "date": "2026-12-24",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 146040,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0eAEIAY"
+    },
+    {
+     "id": "068Tv00000r0dHPIAY",
+     "title": "Representation AM01 attachments",
+     "category": "Representation (Sensitive Data)",
+     "date": "2026-12-24",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 2228863,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0dHPIAY"
+    },
+    {
+     "id": "068Tv00000r0dEAIAY",
+     "title": "Representation AM01 attachments",
+     "category": "Representation (Sensitive Data)",
+     "date": "2026-12-24",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 6526592,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0dEAIAY"
+    },
+    {
+     "id": "068Tv00000r0Y9lIAE",
+     "title": "Representation AM01 attachments",
+     "category": "Representation (Sensitive Data)",
+     "date": "2026-12-24",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 2540958,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0Y9lIAE"
+    },
+    {
+     "id": "068Tv00000r0SxBIAU",
+     "title": "Representation AM01 attachments",
+     "category": "Representation (Sensitive Data)",
+     "date": "2026-12-24",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 2534259,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0SxBIAU"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3679,
+   "comments_delta": 1,
+   "stance_delta": {
+    "Object": 1
+   }
+  }
+ },
+ {
   "fetched_at": "2026-12-24T13:57:42+00:00",
   "summary_pt": "8 documento(s) novo(s). +3 comentário(s) públicos (total 3678). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "8 new document(s). +3 public comment(s) (total 3678). Not yet decided; no committee date published on the register.",
