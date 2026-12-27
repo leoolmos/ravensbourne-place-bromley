@@ -15,28 +15,28 @@ const STR = {
   pt: {
     loading: 'Carregando mapa…', subtitle: 'Bromley · Berkeley Homes · pedido',
     tab_explore: 'Explorar', tab_phases: 'Fases', tab_updates: 'Atualizações', tab_list: 'Lista', tab_prices: 'Preços',
-    search_ph: 'Buscar plot, ex. R-S12_034 ou Block E', filter_ph: 'Filtrar por plot ou tipologia…',
-    color_by: 'Colorir por', m_beds: 'Quartos', m_tenure: 'Tenure', m_type: 'Tipo', m_price: 'Preço',
+    search_ph: 'Buscar imóvel, ex. R-S12_034 ou Block E', filter_ph: 'Número ou tipologia',
+    color_by: 'Colorir por', m_beds: 'Quartos', m_tenure: 'Modalidade', m_type: 'Tipo', m_price: 'Preço',
     ly_sold: 'Vendidas recentemente (Land Registry)', ly_listings: 'À venda agora (OnTheMarket)', th_value: 'Estim.',
-    legend_hint: 'Clique numa categoria para mostrar/ocultar no mapa. Com zoom, o número em cada casa é a quantidade de quartos.',
-    layers: 'Camadas', ly_drawings: 'Desenhos da Fase 1 (plantas)', ly_phases: 'Fases 1–4', ly_parcels: 'Parcelas da Fase 1', ly_homes: 'Casas e prédios',
-    sheets: 'Pranchas originais', sheets_hint: 'Abrem em tela cheia com zoom. No mapa elas já aparecem encaixadas no lugar.',
+    legend_hint: 'Clique numa categoria para ver só ela; clique em outra para somar. De perto, o número em cada casa é a quantidade de quartos.',
+    layers: 'Camadas', ly_drawings: 'Desenhos das ruas e casas', ly_drawings_h: 'Aparecem quando você aproxima', ly_opacity: 'Opacidade dos desenhos', ly_phases: 'Fases 1–4', ly_parcels: 'Quadras da Fase 1', ly_homes: 'Casas e prédios', ly_council: 'Novidades do Council',
+    sheets: 'Desenhos originais em PDF', sheets_hint: 'Abrem em tela cheia, com zoom. No mapa, eles já aparecem encaixados no lugar quando você aproxima.',
     fit: 'Ajustar', open_file: 'Abrir arquivo', lb_hint: 'Role/pinça para zoom · arraste para mover · ← → troca · Esc fecha',
-    th_beds: 'Qts', th_type: 'Tipo', th_area: 'm²', th_phase: 'Fase',
+    th_beds: 'Qts', th_type: 'Tipo', th_area: 'm²',
     homes: 'imóveis', houses: 'casas', apartments: 'apartamentos', affordable: 'acessíveis (affordable)',
     beds_n: n => `${n} quarto${n > 1 ? 's' : ''}`, bed_short: n => `${n}q`,
     block: 'Prédio', blocks: 'prédios',
     map: 'Mapa', satellite: 'Satélite',
-    hint: 'Clique numa casa ou prédio para ver ficha, fachada e planta',
+    hint: 'Clique numa casa para ver a ficha ou num marcador para ver o que mudou ali',
     elevation: 'Fachadas', floorplans: 'Plantas', floorplans_lvl: 'Plantas por andar', enlarge: '🔍 ampliar',
     k_occ: 'Quartos / pessoas', k_type: 'Tipo de casa', k_ht: 'Tipologia (housetype)', k_design: 'Opção de fachada',
-    k_tenure: 'Tenure', k_gia: 'Área interna (GIA)', k_nia: 'Área útil (NIA)', k_parking: 'Vagas', k_access: 'Acessibilidade',
-    k_handed: 'Espelhada', k_parcel: 'Parcela', k_phase: 'Fase', k_sheet: 'Prancha', k_level: 'Andar', k_block: 'Prédio',
+    k_tenure: 'Modalidade', k_gia: 'Área interna (GIA)', k_nia: 'Área útil (NIA)', k_parking: 'Vagas', k_access: 'Acessibilidade',
+    k_handed: 'Espelhada', k_parcel: 'Quadra', k_phase: 'Fase', k_sheet: 'Prancha', k_level: 'Andar', k_block: 'Prédio',
     k_units: 'Apartamentos', k_storeys: 'Andares', k_area: 'Área (aprox.)', k_homes: 'Imóveis', k_mix: 'Mix', k_nia_total: 'Área útil total',
     yes: 'Sim', no: 'Não', ground: 'Térreo', level_n: n => n === 0 ? 'Térreo' : `${n}º andar`,
     same_type: (n, ht) => `${n} imóveis com a tipologia ${ht}`,
-    see_sheet: 'Ver prancha original', copy_link: 'Copiar link', copied: 'Link copiado', tab_link: 'Copiar link desta aba', see_above: 'ver “O que mudou” acima',
-    m43_plan: 'Layout para cadeirante', k_layout: 'Layout M4(3)', what_changed: d => `O que mudou · ${d}`, show_same: 'Ver mesma tipologia',
+    see_sheet: 'Desenho original', copy_link: 'Copiar link', copied: 'Link copiado', tab_link: 'Copiar link desta aba',
+    m43_plan: 'Layout para cadeirante', k_layout: 'Layout M4(3)', show_same: 'Mostrar no mapa e na lista',
     approx: 'Posição aproximada: este plot está no Plot Schedule mas não tem etiqueta nas plantas; foi colocado entre os vizinhos de numeração.',
     back_block: '← voltar ao prédio',
     occ: (b, p) => `${b} quarto${b > 1 ? 's' : ''} · ${p} pessoa${p > 1 ? 's' : ''}`,
@@ -46,45 +46,33 @@ const STR = {
     type: { 'Detached': 'Isolada', 'Semi-Detached': 'Geminada', 'End Terrace': 'Fileira (ponta)', 'Mid Terrace': 'Fileira (meio)', 'Apartment': 'Apartamento' },
     phase: 'Fase', phase_n: n => `Fase ${n}`, outline: 'outline', detailed: 'detalhada',
     phases_intro: (h, a, b) => `O plano prevê até <b>${h.toLocaleString('pt-BR')} casas</b> em 4 fases, com obras de ${a} a ${b}. Só a Fase 1 tem projeto detalhado (casa a casa); as Fases 2–4 são <i>outline</i> e terão desenho próprio em pedidos futuros.`,
-    programme: 'Cronograma indicativo', enabling: 'Preparação', area_ha: a => `${a.toLocaleString('pt-BR')} ha`,
+    programme: 'O que estará em obra em cada ano', enabling: 'Preparação', y_now: 'Hoje', y_play: 'Passar os anos', y_pause: 'Pausar', y_hint: 'Escolha um ano para ver no mapa.', y_today: 'Hoje nada foi construído. O pedido ainda está em análise.',
+    y_st: { build: 'em obra', done: 'pronta', wait: 'depois' }, area_ha: a => `${a.toLocaleString('pt-BR')} ha`,
     homes_n: n => `${n} imóveis`, homes_tbd: 'nº de casas a definir', zoom_phase: 'Ver no mapa', under_constr: 'em obra (ano de avaliação)',
-    phase1_breakdown: 'Fase 1 por parcela', parcel: 'Parcela', tenure_split: 'Tenure da Fase 1', sources: 'Fontes',
-    status: 'Status', decision: 'Decisão', committee: 'Comitê', sched: 'Decisão agendada', consult_end: 'Fim da consulta',
-    earliest: 'Decisão a partir de', officer: 'Técnica responsável', comments_open: 'Comentários abertos', last_fetch: 'Última verificação',
-    pending: 'Pendente', not_set: 'Não marcado', status_valid: 'Em análise', open: 'Sim', closed: 'Não',
-    when_decided: 'Quando vai ser decidido?', next_meetings: 'Próximas reuniões do Development Control Committee',
-    agenda_none: 'pauta ainda não publicada', agenda_pub: 'pauta publicada — sem este pedido', agenda_hit: 'NA PAUTA',
-    log: 'Últimas atualizações (a cada fetch)', log_empty: 'Ainda não há verificações registradas.',
-    new_docs: n => `${n} documento${n === 1 ? '' : 's'} novo${n === 1 ? '' : 's'}`, analyst: 'Análise',
-    timeline: 'Linha do tempo do pedido', docs_published: n => `${n} documento${n === 1 ? '' : 's'} publicado${n === 1 ? '' : 's'}`,
-    today: 'Hoje', decision_tbd: 'Decisão — data ainda não definida', received: 'Pedido recebido', validated: 'Pedido validado',
-    consult_deadline: 'Fim do prazo formal de consulta', fei: 'Informação ambiental adicional (FEI)',
-    comments: 'Comentários públicos', object: 'Contra', support: 'A favor', other: 'Outros',
-    comments_total: (n, o, s) => `<b>${n.toLocaleString('pt-BR')}</b> comentários: <b>${o.toLocaleString('pt-BR')}</b> contra, <b>${s.toLocaleString('pt-BR')}</b> a favor.`,
-    documents: 'Documentos do pedido', all_cats: 'Todas as categorias', show_more: 'Mostrar mais', all_docs_register: 'Todos os documentos no registro',
-    docs_count: (n, t) => `${n} de ${t} documentos`, open_register: 'Abrir no registro do Council',
+    phase1_breakdown: 'Fase 1 por quadra', parcel: 'Quadra', tenure_split: 'Modalidades da Fase 1', ten_tip: 'Mostrar só estes no mapa', sources: 'Arquivos originais desta aba',
+    status_valid: 'Em análise',
     status_chip: { valid: 'Em análise · sem data de comitê', agenda: d => `Na pauta do comitê · ${d}`, committee: d => `Comitê em ${d}`, decided: d => `Decidido: ${d}` },
-    all_beds: 'Quartos', all_tenure: 'Tenure', all_types: 'Tipo', all_phases: 'Fase', list_count: (n, t) => `${n} de ${t} imóveis`,
+    list_count: (n, t) => (n === t ? `${t} imóveis` : `${n} de ${t} imóveis`), of_n: t => `de ${t} imóveis`, in_filters: n => `${n} nos filtros`, in_view: 'Só o que aparece no mapa agora', list_none: 'Nenhum imóvel. Limpe um filtro ou afaste o mapa.', list_clear: 'Limpar filtros',
+    parcel_tip: p => `Ver só a quadra ${p}`,
     about: (d) => `Dados: Phase 1 Plot Schedule Rev P2 e Apartments Schedule (out/2026). Posições georreferenciadas a partir das plantas oficiais (precisão ≈1–2 m). Registro do Council verificado em ${d}.`,
     sheet_gfp: n => `Ground Floor Plan ${n} de 12`, sheet_1a: 'Site Plan 1A', sheet_1b: 'Site Plan 1B', sheet_mp: 'Parcel Plan', sheet_ph: 'Phasing',
-    new_badge: 'novo',
   },
   en: {
     loading: 'Loading map…', subtitle: 'Bromley · Berkeley Homes · application',
     tab_explore: 'Explore', tab_phases: 'Phases', tab_updates: 'Updates', tab_list: 'List', tab_prices: 'Prices',
-    search_ph: 'Search a plot, e.g. R-S12_034 or Block E', filter_ph: 'Filter by plot or house type…',
+    search_ph: 'Search a home, e.g. R-S12_034 or Block E', filter_ph: 'Plot number or house type',
     color_by: 'Colour by', m_beds: 'Bedrooms', m_tenure: 'Tenure', m_type: 'Type', m_price: 'Price',
     ly_sold: 'Recently sold (Land Registry)', ly_listings: 'For sale now (OnTheMarket)', th_value: 'Est.',
-    legend_hint: 'Click a category to show/hide it on the map. Zoomed in, the number on each house is its bedroom count.',
-    layers: 'Layers', ly_drawings: 'Phase 1 drawings (plans)', ly_phases: 'Phases 1–4', ly_parcels: 'Phase 1 parcels', ly_homes: 'Houses and blocks',
-    sheets: 'Original drawings', sheets_hint: 'Open full-screen with zoom. On the map they are already fitted in place.',
+    legend_hint: 'Click a category to see only that one; click another to add it. Up close, the number on each house is its bedroom count.',
+    layers: 'Layers', ly_drawings: 'Street and house drawings', ly_drawings_h: 'They show up as you zoom in', ly_opacity: 'Drawing opacity', ly_phases: 'Phases 1–4', ly_parcels: 'Phase 1 parcels', ly_homes: 'Houses and blocks', ly_council: 'Council news',
+    sheets: 'Original PDF drawings', sheets_hint: 'They open full-screen, with zoom. On the map they already appear in place as you zoom in.',
     fit: 'Fit', open_file: 'Open file', lb_hint: 'Scroll/pinch to zoom · drag to pan · ← → switch · Esc closes',
-    th_beds: 'Beds', th_type: 'Type', th_area: 'm²', th_phase: 'Phase',
+    th_beds: 'Beds', th_type: 'Type', th_area: 'm²',
     homes: 'homes', houses: 'houses', apartments: 'apartments', affordable: 'affordable',
     beds_n: n => `${n} bed`, bed_short: n => `${n}b`,
     block: 'Block', blocks: 'blocks',
     map: 'Map', satellite: 'Satellite',
-    hint: 'Click a house or block for its details, elevation and floor plan',
+    hint: 'Click a house for its details or a marker for what changed there',
     elevation: 'Elevations', floorplans: 'Floor plans', floorplans_lvl: 'Floor plans by level', enlarge: '🔍 enlarge',
     k_occ: 'Bedrooms / persons', k_type: 'House type', k_ht: 'Housetype code', k_design: 'Design option',
     k_tenure: 'Tenure', k_gia: 'Internal area (GIA)', k_nia: 'Net internal area (NIA)', k_parking: 'Parking spaces', k_access: 'Accessibility',
@@ -92,8 +80,8 @@ const STR = {
     k_units: 'Apartments', k_storeys: 'Storeys', k_area: 'Area (approx.)', k_homes: 'Homes', k_mix: 'Mix', k_nia_total: 'Total NIA',
     yes: 'Yes', no: 'No', ground: 'Ground', level_n: n => n === 0 ? 'Ground floor' : `Level ${n}`,
     same_type: (n, ht) => `${n} homes share housetype ${ht}`,
-    see_sheet: 'Open original drawing', copy_link: 'Copy link', copied: 'Link copied', tab_link: 'Copy link to this tab', see_above: 'see “What changed” above',
-    m43_plan: 'Wheelchair layout', k_layout: 'M4(3) layout', what_changed: d => `What changed · ${d}`, show_same: 'Show same housetype',
+    see_sheet: 'Original drawing', copy_link: 'Copy link', copied: 'Link copied', tab_link: 'Copy link to this tab',
+    m43_plan: 'Wheelchair layout', k_layout: 'M4(3) layout', show_same: 'Show on the map and in the list',
     approx: 'Approximate position: this plot is in the Plot Schedule but is not labelled on the drawings; it was placed between its numbered neighbours.',
     back_block: '← back to block',
     occ: (b, p) => `${b} bed · ${p} person`,
@@ -103,28 +91,16 @@ const STR = {
     type: { 'Detached': 'Detached', 'Semi-Detached': 'Semi-detached', 'End Terrace': 'End terrace', 'Mid Terrace': 'Mid terrace', 'Apartment': 'Apartment' },
     phase: 'Phase', phase_n: n => `Phase ${n}`, outline: 'outline', detailed: 'detailed',
     phases_intro: (h, a, b) => `The plan allows up to <b>${h.toLocaleString('en-GB')} homes</b> in 4 phases, built from ${a} to ${b}. Only Phase 1 is designed in detail (house by house); Phases 2–4 are <i>outline</i> and will be designed in future applications.`,
-    programme: 'Indicative programme', enabling: 'Enabling', area_ha: a => `${a.toLocaleString('en-GB')} ha`,
+    programme: 'What will be under construction each year', enabling: 'Enabling', y_now: 'Today', y_play: 'Run through the years', y_pause: 'Pause', y_hint: 'Pick a year to see it on the map.', y_today: 'Nothing has been built yet. The application is still being assessed.',
+    y_st: { build: 'being built', done: 'finished', wait: 'later' }, area_ha: a => `${a.toLocaleString('en-GB')} ha`,
     homes_n: n => `${n} homes`, homes_tbd: 'number of homes to be set', zoom_phase: 'Show on map', under_constr: 'under construction (assessment year)',
-    phase1_breakdown: 'Phase 1 by parcel', parcel: 'Parcel', tenure_split: 'Phase 1 tenure', sources: 'Sources',
-    status: 'Status', decision: 'Decision', committee: 'Committee', sched: 'Scheduled decision', consult_end: 'Consultation deadline',
-    earliest: 'Earliest decision', officer: 'Case officer', comments_open: 'Open for comments', last_fetch: 'Last checked',
-    pending: 'Pending', not_set: 'Not set', status_valid: 'Under consideration', open: 'Yes', closed: 'No',
-    when_decided: 'When will it be decided?', next_meetings: 'Next Development Control Committee meetings',
-    agenda_none: 'agenda not yet published', agenda_pub: 'agenda published — not listed', agenda_hit: 'ON THE AGENDA',
-    log: 'Latest updates (one per fetch)', log_empty: 'No checks logged yet.',
-    new_docs: n => `${n} new document${n === 1 ? '' : 's'}`, analyst: 'Analysis',
-    timeline: 'Application timeline', docs_published: n => `${n} document${n === 1 ? '' : 's'} published`,
-    today: 'Today', decision_tbd: 'Decision — date not yet set', received: 'Application received', validated: 'Application validated',
-    consult_deadline: 'Formal consultation deadline', fei: 'Further Environmental Information (FEI)',
-    comments: 'Public comments', object: 'Object', support: 'Support', other: 'Other',
-    comments_total: (n, o, s) => `<b>${n.toLocaleString('en-GB')}</b> comments: <b>${o.toLocaleString('en-GB')}</b> objecting, <b>${s.toLocaleString('en-GB')}</b> supporting.`,
-    documents: 'Application documents', all_cats: 'All categories', show_more: 'Show more', all_docs_register: 'All documents on the register',
-    docs_count: (n, t) => `${n} of ${t} documents`, open_register: 'Open on the Council register',
+    phase1_breakdown: 'Phase 1 by parcel', parcel: 'Parcel', tenure_split: 'Phase 1 tenure', ten_tip: 'Show only these on the map', sources: 'Original files behind this tab',
+    status_valid: 'In review',
     status_chip: { valid: 'Under consideration · no committee date', agenda: d => `On committee agenda · ${d}`, committee: d => `Committee on ${d}`, decided: d => `Decided: ${d}` },
-    all_beds: 'Bedrooms', all_tenure: 'Tenure', all_types: 'Type', all_phases: 'Phase', list_count: (n, t) => `${n} of ${t} homes`,
+    list_count: (n, t) => (n === t ? `${t} homes` : `${n} of ${t} homes`), of_n: t => `of ${t} homes`, in_filters: n => `${n} match`, in_view: 'Only what the map shows now', list_none: 'No homes. Clear a filter or zoom out.', list_clear: 'Clear filters',
+    parcel_tip: p => `See only parcel ${p}`,
     about: (d) => `Data: Phase 1 Plot Schedule Rev P2 and Apartments Schedule (Oct 2026). Positions georeferenced from the official drawings (≈1–2 m accuracy). Council register checked on ${d}.`,
     sheet_gfp: n => `Ground Floor Plan ${n} of 12`, sheet_1a: 'Site Plan 1A', sheet_1b: 'Site Plan 1B', sheet_mp: 'Parcel Plan', sheet_ph: 'Phasing',
-    new_badge: 'new',
   },
 };
 let LANG = store.get('rp-lang', (navigator.language || '').toLowerCase().startsWith('pt') ? 'pt' : 'pt');
@@ -138,9 +114,10 @@ const TYP = { 'Detached': '#7c3aed', 'Semi-Detached': '#0ea5e9', 'End Terrace': 
 const PH = { '1': '#4f6bd8', '2': '#f2b84b', '3': '#e57373', '4': '#9c7ad1' };
 const AFFORDABLE = ['Low-Cost Rent', 'Intermediate'];
 
-const TABS = ['explore', 'prices', 'phases', 'updates', 'list'];
-const S = { tab: 'explore', mode: 'beds', hidden: { beds: new Set(), tenure: new Set(), type: new Set(), price: new Set() }, sel: null };
-let D, map, layers = {}, markers = new Map(), selRing, sun = null;
+const TABS = ['explore', 'updates', 'phases', 'prices', 'list'];
+const S = { tab: 'explore', mode: 'beds', sel: null, dim: false };   // dim: homes step back while the Council news or the story is on
+let D, map, layers = {}, markers = new Map(), ghosts = [], selRing, hoverRing, sun = null, pricesReady = false;
+const Filters = window.Filters, Council = window.Council;
 // price estimates live in assets/prices.js (window.Prices); every call goes through PX so that a missing
 // module, data that has not arrived yet or an error in it never breaks the rest of the app
 const PX = (fn, ...a) => { try { const P = window.Prices; return P && typeof P[fn] === 'function' ? P[fn](...a) : undefined; } catch (e) { console.error(e); return undefined; } };
@@ -151,7 +128,6 @@ const fmtDate = (iso, opts) => {
   const d = new Date(iso.length <= 10 ? iso + 'T12:00:00' : iso);
   return d.toLocaleDateString(LANG === 'pt' ? 'pt-BR' : 'en-GB', opts || { day: '2-digit', month: '2-digit', year: 'numeric' });
 };
-const fmtDateLong = iso => fmtDate(iso, { day: 'numeric', month: 'short', year: 'numeric' });
 const fmtDateTime = iso => new Date(iso).toLocaleString(LANG === 'pt' ? 'pt-BR' : 'en-GB', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
 const nf = n => (n ?? 0).toLocaleString(LANG === 'pt' ? 'pt-BR' : 'en-GB');
 const imgKey = k => k ? k.replace(':', '-') : null;
@@ -164,11 +140,7 @@ const docUrl = id => `https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd
 const occParts = o => { const m = /^(\d+)B(\d+)P$/.exec(o || ''); return m ? [+m[1], +m[2]] : null; };
 const occLabel = o => { const p = occParts(o); return p ? t('occ', p[0], p[1]) : (o || '—'); };
 const pill = (txt, color, ghost) => ghost ? `<span class="pill ghost">${txt}</span>`
-  : `<span class="pill" style="background:${color}22;color:${shade(color)}"><span class="swatch" style="background:${color}"></span>${txt}</span>`;
-function shade(hex) { // darker text tone for a pastel pill
-  const n = parseInt(hex.slice(1), 16), f = .62;
-  return `rgb(${Math.round((n >> 16) * f)},${Math.round(((n >> 8) & 255) * f)},${Math.round((n & 255) * f)})`;
-}
+  : `<span class="pill" style="background:${color}26"><span class="swatch" style="background:${color}"></span>${txt}</span>`;
 const area = h => h.kind === 'apartment' ? h.nia : h.gia;
 const sheetName = id => id?.startsWith('gfp') ? t('sheet_gfp', id.slice(3)) : ({ site1A: t('sheet_1a'), site1B: t('sheet_1b'), masterplan: t('sheet_mp'), phasing: t('sheet_ph') }[id] || id);
 function catOf(h, mode) {
@@ -188,16 +160,17 @@ function blockColor(b) {
   if (S.mode === 'price') return PX('blockColor', b) || '#334155';
   return '#334155';
 }
-const visible = h => !S.hidden[S.mode].has(catOf(h, S.mode));
+const phone = () => matchMedia('(max-width: 900px)').matches;
+const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------------- load ---------------- */
 async function load() {
   const get = u => fetch(u, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); });
-  const [homes, geo, planning, updates, project, tiles] = await Promise.all([
+  const [homes, geo, planning, updates, project, tiles, council] = await Promise.all([
     get('data/homes.json'), get('data/geo.json'), get('data/planning.json'), get('data/updates.json'),
-    get('data/project.json'), get('tiles/meta.json'),
+    get('data/project.json'), get('tiles/meta.json'), get('data/council.json'),
   ]);
-  D = { homes: homes.homes, blocks: homes.blocks, counts: homes.counts, geo, planning, updates, project, tiles };
+  D = { homes: homes.homes, blocks: homes.blocks, counts: homes.counts, geo, planning, updates, project, tiles, council };
   D.byId = new Map(D.homes.map(h => [h.id, h]));
   D.blockById = new Map(D.blocks.map(b => [b.id, b]));
   D.houses = D.homes.filter(h => h.kind === 'house');
@@ -227,13 +200,13 @@ function initMap() {
 
   // phases 1-4 (from the Illustrative Phasing Strategy)
   layers.phases = L.geoJSON(D.geo.phases, {
-    style: f => ({ color: PH[f.properties.phase.slice(-1)], weight: 2, fillOpacity: .18, opacity: .9 }),
+    style: f => ({ color: PH[f.properties.phase.slice(-1)] }),
     onEachFeature: (f, l) => {
       const id = f.properties.phase.slice(-1);
       l.on('click', e => { L.DomEvent.stopPropagation(e); showPhase(id); });
-      l.bindTooltip(() => t('phase_n', id), { className: 'home-tip', sticky: true });
-      l.on('mouseover', () => l.setStyle({ fillOpacity: .3 }));
-      l.on('mouseout', () => l.setStyle({ fillOpacity: map.getZoom() >= 16 ? .06 : .18 }));
+      l.bindTooltip(() => phaseLabel(id), { className: 'home-tip', sticky: true });
+      l.on('mouseover', () => l.setStyle({ fillOpacity: Math.max(.3, phaseStyle(f).fillOpacity + .1) }));
+      l.on('mouseout', () => l.setStyle(phaseStyle(f)));
     },
   }).addTo(map);
   layers.phaseLabels = L.layerGroup().addTo(map);
@@ -243,7 +216,7 @@ function initMap() {
     interactive: false,
     style: f => ({ color: f.properties.phase === '1B' ? '#be185d' : '#1d4ed8', weight: 1.4, dashArray: '5 4', fill: false, opacity: .8 }),
   }).addTo(map);
-  layers.parcelLabels = L.layerGroup();
+  layers.parcelLabels = L.layerGroup().addTo(map);
 
   // drawing tiles (only those that exist)
   const idx = {};
@@ -252,40 +225,55 @@ function initMap() {
   const DrawLayer = L.TileLayer.extend({
     getTileUrl(c) { const k = `${c.x}/${c.y}`; return idx[c.z] && idx[c.z].has(k) ? `tiles/${c.z}/${k}.webp` : BLANK; },
   });
-  layers.drawings = new DrawLayer('', { pane: 'drawings', minZoom: 15, maxZoom: 21, minNativeZoom: 15, maxNativeZoom: D.tiles.max_native_zoom, opacity: .85, bounds: L.latLngBounds(D.tiles.areas.flat()).pad(.05) }).addTo(map);
+  layers.drawings = new DrawLayer('', { pane: 'drawings', minZoom: 16.5, maxZoom: 21, minNativeZoom: 15, maxNativeZoom: D.tiles.max_native_zoom, opacity: .85, bounds: L.latLngBounds(D.tiles.areas.flat()).pad(.05) }).addTo(map);
 
   // homes
   layers.homes = L.layerGroup().addTo(map);
-  buildMarkers();
   document.fonts?.ready.then(() => markers.forEach(m => m.redraw?.()));   // the dots' numbers use the web font
   selRing = L.circleMarker([0, 0], { radius: 12, color: '#0f172a', weight: 3, fill: false, interactive: false });
+  hoverRing = L.circleMarker([0, 0], { radius: 14, color: '#0f766e', weight: 4, fill: false, interactive: false });
 
-  // basemap switcher
+  // base map and layers, top right; on a phone the base map switch moves into the layers panel (app.css)
   const Ctl = L.Control.extend({
     onAdd() {
-      const el = L.DomUtil.create('div', 'map-ctl');
-      el.innerHTML = `<div class="seg" id="base-seg"><button data-b="map" class="active">${t('map')}</button><button data-b="sat">${t('satellite')}</button></div>`;
-      L.DomEvent.disableClickPropagation(el);
-      el.addEventListener('click', e => {
-        const b = e.target.closest('button'); if (!b) return;
-        Object.values(layers.base).forEach(l => map.removeLayer(l));
-        layers.base[b.dataset.b].addTo(map).bringToBack();
-        $$('#base-seg button').forEach(x => x.classList.toggle('active', x === b));
-        store.set('rp-base', b.dataset.b);
-      });
+      const el = L.DomUtil.create('div', 'map-ctl ly-ctl');
+      el.append($('#tpl-layers').content.cloneNode(true));
+      L.DomEvent.disableClickPropagation(el); L.DomEvent.disableScrollPropagation(el);
+      const btn = el.querySelector('.ly-btn'), pop = el.querySelector('.ly-pop');
+      const open = on => { pop.classList.toggle('hidden', !on); btn.setAttribute('aria-expanded', on); };
+      btn.addEventListener('click', () => open(pop.classList.contains('hidden')));
+      document.addEventListener('pointerdown', e => { if (!el.contains(e.target)) open(false); });
+      el.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.classList.contains('hidden')) { e.stopPropagation(); open(false); btn.focus(); } });
+      el.addEventListener('click', e => { const b = e.target.closest('[data-b]'); if (b) setBase(b.dataset.b); });
       return el;
     },
   });
   new Ctl({ position: 'topright' }).addTo(map);
-  if (store.get('rp-base', 'map') === 'sat') setTimeout(() => $('#base-seg [data-b="sat"]')?.click(), 0);
+  if (store.get('rp-base', 'map') === 'sat') setBase('sat');
 
   const phase1 = L.latLngBounds(D.homes.filter(h => h.lat).map(h => [h.lat, h.lon]));
   D.phase1Bounds = phase1;
   D.allBounds = layers.phases.getBounds();
-  map.fitBounds(phase1.pad(.08));
+  fitView(phase1, { fly: false });
+  buildMarkers();
   map.on('zoomend', onZoom);
+  map.on('moveend', () => { if (S.tab === 'list' && $('#f-view').checked) renderList(); });
   map.on('click', () => closeDetail());
   onZoom();
+}
+function setBase(k) {
+  Object.values(layers.base).forEach(l => map.removeLayer(l));
+  layers.base[k].addTo(map).bringToBack();
+  $$('[data-b]').forEach(x => x.classList.toggle('active', x.dataset.b === k));
+  store.set('rp-base', k);
+}
+// fit into the part of the map that nothing covers: the filters are above, the sheet or the card below (phone) or the
+// drawer at the right (computer); `bottom` is a panel the caller has open there
+function fitView(bounds, { maxZoom = 18, fly = true, bottom = 0 } = {}) {
+  const H = map.getSize().y, open = $('#detail').classList.contains('open'), sb = $('#sidebar').classList, small = phone(), top = small ? 60 : 70;
+  const sheet = !small ? 0 : open ? window.Sheets?.detailHalf() ?? H * .56 : document.body.classList.contains('cx-story-on') ? 0 : sb.contains('collapsed') ? 104 : H * .46;
+  const o = { paddingTopLeft: [24, top], paddingBottomRight: [small ? 24 : open ? $('#detail').offsetWidth + 36 : 60, Math.min(Math.max(sheet, bottom) + 24, H - top - 90)], maxZoom };
+  if (fly && !still()) map.flyToBounds(bounds, { ...o, duration: .8 }); else map.fitBounds(bounds, { ...o, animate: false });
 }
 
 function markerRadius() {
@@ -320,81 +308,100 @@ const HomeDot = L.CircleMarker.extend({
     ctx.restore();
   },
 });
+const homeStyle = h => ({ fillColor: colorOf(h), fillOpacity: S.dim ? .4 : .95, opacity: S.dim ? .45 : 1 });
+const ghostRadius = () => Math.max(1.6, markerRadius() * .5);
 function buildMarkers() {
-  layers.homes.clearLayers(); markers.clear();
-  const r = map ? markerRadius() : 4;
-  for (const h of D.houses) {
-    if (!h.lat || !visible(h)) continue;
+  layers.homes.clearLayers(); markers.clear(); ghosts = [];
+  const r = markerRadius(), on = [], off = [];
+  D.houses.forEach(h => { if (h.lat) (Filters.matches(h) ? on : off).push(h); });
+  // homes the filters leave out stay as faint dots that cannot be clicked, so the shape of the scheme is still there
+  for (const h of off) ghosts.push(L.circleMarker([h.lat, h.lon], { radius: ghostRadius(), stroke: false, fillColor: '#64748b', fillOpacity: .4, interactive: false }).addTo(layers.homes));
+  for (const h of on) {
     const m = new HomeDot([h.lat, h.lon], {
-      radius: r, weight: h.approx ? 1.5 : 1.2, color: h.approx ? '#0f172a' : '#ffffff', dashArray: h.approx ? '2 2' : null,
-      fillColor: colorOf(h), fillOpacity: .95, label: h.beds ? String(h.beds) : '',
+      radius: r, weight: h.approx ? 1.5 : 1.2, color: h.approx ? '#0f172a' : '#ffffff', dashArray: h.approx ? '2 2' : null, label: h.beds ? String(h.beds) : '', ...homeStyle(h),
     });
     m.bindTooltip(() => `<b>${esc(h.id)}</b> · ${t('bed_short', h.beds)} · ${esc(tm('type', h.plot_type))}${PX('tip', h) || ''}`, { className: 'home-tip', direction: 'top', offset: [0, -6] });
     m.on('click', e => { L.DomEvent.stopPropagation(e); select('h', h.id); });
     m.addTo(layers.homes); markers.set(h.id, m);
   }
   for (const b of D.blocks) {
-    const units = b.units.map(u => D.byId.get(u));
-    if (!units.some(visible)) continue;
-    const m = L.marker([b.lat, b.lon], { icon: blockIcon(b), riseOnHover: true });
-    m.bindTooltip(() => `<b>${esc(b.name)}</b> · ${b.count} ${t('apartments')}`, { className: 'home-tip', direction: 'top', offset: [0, -10] });
-    m.on('click', e => { L.DomEvent.stopPropagation(e); select('b', b.id); });
+    const n = blockCount(b), m = L.marker([b.lat, b.lon], { icon: blockIcon(b), riseOnHover: true, interactive: n > 0, opacity: n ? (S.dim ? .55 : 1) : .35 });
+    if (n) {
+      m.bindTooltip(() => `<b>${esc(b.name)}</b> · ${b.count} ${t('apartments')}${n < b.count ? ` · ${t('in_filters', n)}` : ''}`, { className: 'home-tip', direction: 'top', offset: [0, -10] });
+      m.on('click', e => { L.DomEvent.stopPropagation(e); select('b', b.id); });
+    }
     m.addTo(layers.homes); markers.set(b.id, m);
   }
 }
+const blockCount = b => b.units.filter(u => Filters.matches(D.byId.get(u))).length;
+function setDim(on) {
+  if (S.dim === on) return;
+  S.dim = on;
+  markers.forEach((m, id) => { if (m.setStyle) m.setStyle(homeStyle(D.byId.get(id))); else if (m.options.interactive) m.setOpacity(on ? .55 : 1); });
+}
 function blockIcon(b) {
   const z = map ? map.getZoom() : 16, s = z < 16 ? 16 : z < 18 ? 22 : 28;
-  const sel = S.sel && S.sel.id === b.id ? ' sel' : '';
-  return L.divIcon({ className: '', iconSize: [s, s], html: `<div class="blk-icon${sel}" style="background:${blockColor(b)};font-size:${s < 20 ? 9 : 11}px">${esc(b.id.split(':')[1])}</div>` });
+  const sel = S.sel && S.sel.id === b.id ? ' sel' : '', n = blockCount(b);
+  return L.divIcon({ className: '', iconSize: [s, s], html: `<div class="blk-icon${sel}" style="background:${n ? blockColor(b) : '#64748b'};font-size:${s < 20 ? 9 : 11}px">${esc(b.id.split(':')[1])}${n && n < b.count && s > 20 ? `<i>${n}</i>` : ''}</div>` });
 }
+/* phases: faint once the homes are readable; the year picked in the Fases tab or the story makes them stand out */
+let year = 0, emphasis = false;
+const phaseIn = id => { const c = D.project.phases.find(x => x.id === id).construction; return !year ? '' : D.project.programme.find(x => x.year === year).phases.includes(id) ? 'build' : year > Math.max(...c) ? 'done' : 'wait'; };
+function phaseStyle(f) {
+  const st = phaseIn(f.properties.phase.slice(-1));
+  if (st) return { weight: st === 'build' ? 3.5 : 2, opacity: st === 'wait' ? .6 : 1, dashArray: st === 'wait' ? '4 6' : null, fillOpacity: st === 'build' ? .55 : st === 'done' ? .25 : .03 };
+  return { weight: emphasis ? 3 : 2, opacity: .9, dashArray: null, fillOpacity: emphasis ? .35 : map.getZoom() >= 16 ? .06 : .18 };
+}
+const phaseLabel = id => `${t('phase_n', id)}${phaseIn(id) ? ` · ${tm('y_st', phaseIn(id))}` : ''}`;
+function setEmphasis(on) { emphasis = on; if (on && !$('#ly-phases').checked) $('#ly-phases').click(); onZoom(); }
 function onZoom() {
   const z = map.getZoom(), r = markerRadius();
   markers.forEach((m, id) => { if (m.setRadius) m.setRadius(r); else m.setIcon(blockIcon(D.blockById.get(id))); });
+  ghosts.forEach(m => m.setRadius(ghostRadius()));
   if (S.sel && S.sel.type === 'h') selRing.setRadius(r + 4);
-  layers.phases.setStyle(f => ({ fillOpacity: z >= 16 ? .06 : .18 }));
-  // phase labels at low zoom, parcel labels at mid zoom
+  layers.phases.setStyle(phaseStyle);
+  // phase labels from far, parcel labels in between
   layers.phaseLabels.clearLayers();
-  if (z < 16) {
+  if (z < 16 || year) {
     layers.phases.eachLayer(l => {
       const id = l.feature.properties.phase.slice(-1);
       (l.feature.geometry.type === 'MultiPolygon' ? l.feature.geometry.coordinates : [l.feature.geometry.coordinates]).forEach(poly => {
         const c = L.polygon(poly.map(r => r.map(([x, y]) => [y, x]))).getBounds().getCenter();
-        L.tooltip({ permanent: true, direction: 'center', className: 'phase-label', interactive: false }).setLatLng(c).setContent(t('phase_n', id)).addTo(layers.phaseLabels);
+        L.tooltip({ permanent: true, direction: 'center', className: 'phase-label', interactive: false }).setLatLng(c).setContent(phaseLabel(id)).addTo(layers.phaseLabels);
       });
     });
   }
-  if (z >= 15.5 && z < 18.5 && $('#ly-parcels').checked) {
-    if (!map.hasLayer(layers.parcelLabels)) {
-      layers.parcelLabels.clearLayers();
-      layers.parcels.eachLayer(l => {
-        const p = l.feature.properties;
-        L.tooltip({ permanent: true, direction: 'center', className: 'phase-label', interactive: false })
-          .setLatLng(l.getBounds().getCenter()).setContent(`<span style="font-size:11px;color:#1e3a8a">${esc(p.parcel)}</span>`).addTo(layers.parcelLabels);
-      });
-      layers.parcelLabels.addTo(map);
-    }
-  } else map.removeLayer(layers.parcelLabels);
-  $('#opacity-row').classList.toggle('hidden', !$('#ly-drawings').checked);
+  layers.parcelLabels.clearLayers();
+  if (z >= 16 && z < 18.5 && $('#ly-parcels').checked && !S.dim) {
+    layers.parcels.eachLayer(l => {
+      const id = l.feature.properties.parcel;
+      L.tooltip({ permanent: true, direction: 'center', interactive: true, className: `phase-label parcel-label${Filters.has('parcel', id) ? ' on' : ''}` })
+        .setLatLng(l.getBounds().getCenter()).setContent(`<span title="${esc(t('parcel_tip', id))}">${esc(id)}</span>`)
+        .on('click', e => { L.DomEvent.stopPropagation(e); if (Filters.only('parcel', id)) fitView(l.getBounds()); }).addTo(layers.parcelLabels);
+    });
+  }
+  $('#opacity-row').classList.toggle('hidden', !$('#ly-drawings').checked || z < layers.drawings.options.minZoom);
 }
 
 /* ---------------- selection / detail ---------------- */
 // phone: the detail sheet covers the lower part of the map, so keep the home in the strip above it
 function focusOn(lat, lon, zoom, fly) {
-  const phone = matchMedia('(max-width: 900px)').matches;
   // the half-open card's height (from its CSS, never a mid-animation reading); a card the user made full stays full
-  const cover = phone ? (window.Sheets?.detailHalf() ?? $('#detail').offsetHeight) : 0;
+  const small = phone(), below = small ? (window.Sheets?.detailHalf() ?? $('#detail').offsetHeight) : 0, right = small ? 0 : $('#detail').offsetWidth + 24, size = map.getSize();
   if (fly) {
-    const z = Math.max(map.getZoom(), zoom);
-    map.flyTo(map.unproject(map.project([lat, lon], z).add([0, cover / 2]), z), z, { duration: .6 });
-  } else if (phone) {
-    const H = map.getSize().y, y = map.latLngToContainerPoint([lat, lon]).y, mid = (H - cover) / 2;
-    if (y > H - cover - 30 || y < 30) map.panBy([0, y - mid]);
+    const z = Math.max(map.getZoom(), zoom), at = map.unproject(map.project([lat, lon], z).add([right / 2, below / 2]), z);
+    if (still()) map.setView(at, z, { animate: false }); else map.flyTo(at, z, { duration: .6 });
+  } else {
+    const c = map.latLngToContainerPoint([lat, lon]);
+    if (small && (c.y > size.y - below - 30 || c.y < 60)) map.panBy([0, c.y - (size.y - below + 60) / 2]);
+    else if (!small && c.x > size.x - right - 30) map.panBy([c.x - (size.x - right) / 2, 0]);
   }
 }
 function select(type, id, opts = {}) {
   const prev = S.sel;
   S.sel = { type, id, unit: opts.unit };
   PX('clear');
+  if (type !== 'u') Council.hide();
   if (prev && prev.type === 'b') { const m = markers.get(prev.id); m && m.setIcon(blockIcon(D.blockById.get(prev.id))); }
   map.removeLayer(selRing);
   if (type === 'h') {
@@ -411,6 +418,9 @@ function select(type, id, opts = {}) {
     focusOn(b.lat, b.lon, 18, opts.fly);
     showBlock(b, opts.unit);
     sun?.setFocus({ lat: b.lat, lon: b.lon, heightM: (b.storeys || 3) * 3 + 3, label: b.name });
+  } else if (type === 'u') {
+    sun?.setFocus(null);
+    Council.show(id, opts);
   }
   setHash(type === 'b' && opts.unit ? `h=${opts.unit}` : `${type}=${id}`);
 }
@@ -420,7 +430,8 @@ function openDetail(title, subHTML, bodyHTML) {
   $('#d-body').innerHTML = bodyHTML;
   $('#d-body').scrollTop = 0;
   $('#detail').classList.add('open');
-  if (matchMedia('(max-width: 900px)').matches) $('#sidebar').classList.add('collapsed');
+  $('#map-hint').style.opacity = 0;   // whoever opened a card already knows how
+  if (phone()) $('#sidebar').classList.add('collapsed');
   wireFigures();
 }
 function closeDetail() {
@@ -428,6 +439,7 @@ function closeDetail() {
   PX('clear');
   if (S.sel && S.sel.type === 'b') { const id = S.sel.id; S.sel = null; const m = markers.get(id); m && m.setIcon(blockIcon(D.blockById.get(id))); }
   S.sel = null; map && map.removeLayer(selRing);
+  Council.hide();
   sun?.setFocus(null);
   setHash(tabHash(S.tab));
 }
@@ -436,6 +448,7 @@ function refreshDetail() {
   const y = $('#d-body').scrollTop;
   if (S.sel.type === 'h') showHouse(D.byId.get(S.sel.id));
   else if (S.sel.type === 'b') showBlock(D.blockById.get(S.sel.id), S.sel.unit);
+  else Council.show(S.sel.id);
   $('#d-body').scrollTop = y;
 }
 const fig = (src, label, full) => src ? `<div class="fig" data-src="${full || src}" data-label="${esc(label)}"><img loading="lazy" src="${src}" alt="${esc(label)}"><span class="tag">${esc(label)}</span><span class="zoom">${t('enlarge')}</span></div>` : '';
@@ -450,7 +463,7 @@ function wireFigures() {
   if (cp) cp.addEventListener('click', () => { navigator.clipboard?.writeText(location.href).then(() => { cp.textContent = t('copied'); }); });
   $$('#d-body [data-unit]').forEach(r => r.addEventListener('click', () => select('h', r.dataset.unit)));
   $$('#d-body [data-back]').forEach(r => r.addEventListener('click', () => select('b', r.dataset.back)));
-  $$('#d-body [data-same]').forEach(r => r.addEventListener('click', () => { switchTab('list'); $('#f-q').value = r.dataset.same; renderList(); }));
+  $$('#d-body [data-same]').forEach(r => r.addEventListener('click', () => { Filters.clear(); Filters.setQ(r.dataset.same); showList(); }));
   $$('#d-body [data-zoom-phase]').forEach(r => r.addEventListener('click', () => zoomPhase(r.dataset.zoomPhase)));
   PX('wire', $('#d-body'));
 }
@@ -477,8 +490,8 @@ function showHouse(h) {
     ])}
     <div class="note">${t('same_type', same, esc(h.housetype))} · <a href="#" data-same="${esc(h.housetype)}" onclick="return false">${t('show_same')}</a></div>
     <div class="btn-row">
-      ${h.sheet ? `<button class="btn" data-sheet="${h.sheet}">${t('see_sheet')}</button>` : ''}
       <button class="btn" data-copy>${t('copy_link')}</button>
+      ${h.sheet ? `<button class="link-btn" data-sheet="${h.sheet}">${t('see_sheet')}</button>` : ''}
     </div>`;
   const sub = [pill(t('beds_n', h.beds), BED[h.beds]), tenurePill(h.tenure), pill(t('phase_n', h.phase), PH['1'])].join('');
   openDetail(h.id, sub, body);
@@ -498,7 +511,7 @@ function showBlock(b, unitId) {
         [t('k_layout'), u.layout ? `<a href="${docUrl(u.layout_doc)}" target="_blank" rel="noopener">${esc(u.layout)} ↗</a>` : null],
         [t('k_parcel'), esc(u.parcel)], [t('k_phase'), t('phase_n', u.phase)],
       ])}
-      <div class="btn-row"><button class="btn" data-sheet="${b.sheet}">${t('see_sheet')}</button><button class="btn" data-copy>${t('copy_link')}</button></div>`;
+      <div class="btn-row"><button class="btn" data-copy>${t('copy_link')}</button><button class="link-btn" data-sheet="${b.sheet}">${t('see_sheet')}</button></div>`;
     openDetail(u.id, [pill(t('beds_n', u.beds), BED[u.beds]), tenurePill(u.tenure), pill(esc(b.name), '#475569')].join(''), body);
     return;
   }
@@ -516,13 +529,13 @@ function showBlock(b, unitId) {
       [t('k_nia_total'), b.nia_total ? `${nf(b.nia_total)} m²` : null], [t('k_tenure'), esc(tm('tenure_long', b.tenure))],
       [t('k_parcel'), esc(b.parcel)], [t('k_phase'), t('phase_n', b.phase)],
     ])}
-    <table class="unit-table"><thead><tr><th>Nº</th><th>${t('m_type')}</th><th>Tenure</th><th>NIA</th>${est ? `<th class="num">${t('th_value')}</th>` : ''}</tr></thead><tbody>${rows}</tbody></table>
-    <div class="btn-row"><button class="btn" data-sheet="${b.sheet}">${t('see_sheet')}</button><button class="btn" data-copy>${t('copy_link')}</button></div>`;
+    <table class="unit-table"><thead><tr><th>Nº</th><th>${t('m_type')}</th><th>${t('m_tenure')}</th><th>NIA</th>${est ? `<th class="num">${t('th_value')}</th>` : ''}</tr></thead><tbody>${rows}</tbody></table>
+    <div class="btn-row"><button class="btn" data-copy>${t('copy_link')}</button><button class="link-btn" data-sheet="${b.sheet}">${t('see_sheet')}</button></div>`;
   openDetail(b.name, [pill(`${b.count} ${t('apartments')}`, '#475569'), tenurePill(b.tenure), pill(t('phase_n', b.phase), PH['1'])].join(''), body);
 }
 function zoomPhase(id) {
   const ls = []; layers.phases.eachLayer(l => { if (l.feature.properties.phase.slice(-1) === id) ls.push(l); });
-  if (ls.length) map.flyToBounds(L.featureGroup(ls).getBounds().pad(.1), { duration: .7 });
+  if (ls.length) fitView(L.featureGroup(ls).getBounds());
 }
 function phaseStats(id) {
   const f = D.geo.phases.features.find(x => x.properties.phase.slice(-1) === id);
@@ -530,6 +543,7 @@ function phaseStats(id) {
 }
 function showPhase(id) {
   const p = D.project.phases.find(x => x.id === id);
+  Council.hide();
   sun?.setFocus(null);
   const st = phaseStats(id);
   const homes = id === '1' ? D.homes.length : null;
@@ -559,11 +573,12 @@ function phase1Breakdown() {
 }
 
 /* ---------------- explore tab ---------------- */
-function renderStats() {
-  const aff = D.homes.filter(h => AFFORDABLE.includes(h.tenure)).length;
+function renderStats() {   // follows the filters
+  const on = Filters.active(), list = on ? D.homes.filter(Filters.matches) : D.homes, flats = list.filter(h => h.kind === 'apartment');
+  const aff = list.filter(h => AFFORDABLE.includes(h.tenure)).length, blocks = new Set(flats.map(h => h.block)).size;
   $('#stats').innerHTML = [
-    [nf(D.homes.length), t('homes') + ' · ' + t('phase_n', 1)], [nf(D.counts.houses), t('houses')],
-    [nf(D.counts.apartments), `${t('apartments')} · ${D.blocks.length} ${t('blocks')}`], [`${nf(aff)} <small style="font-size:12px;color:var(--muted)">${Math.round(aff / D.homes.length * 100)}%</small>`, t('affordable')],
+    [nf(list.length), on ? t('of_n', D.homes.length) : `${t('homes')} · ${t('phase_n', 1)}`], [nf(list.length - flats.length), t('houses')],
+    [nf(flats.length), `${t('apartments')} · ${blocks} ${t(blocks === 1 ? 'block' : 'blocks').toLowerCase()}`], [`${nf(aff)} <small style="font-size:12px;color:var(--muted)">${list.length ? Math.round(aff / list.length * 100) : 0}%</small>`, t('affordable')],
   ].map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join('');
 }
 // legend categories of a colour mode: [{ c (category key), col, label }]
@@ -573,21 +588,13 @@ function legendCats(mode) {
   if (mode === 'price') return PX('cats') || [];
   return Object.keys(TYP).map(c => ({ c, col: TYP[c], label: tm('type', c) }));
 }
-function renderLegend() {
-  const mode = S.mode, counts = {};
-  D.homes.forEach(h => { const c = catOf(h, mode); counts[c] = (counts[c] || 0) + 1; });
-  const max = Math.max(...Object.values(counts));
+function renderLegend() {   // the colour key doubles as a filter; its counts follow the other filters
+  const mode = S.mode, counts = Filters.counts(mode), on = Filters.state[mode], max = Math.max(1, ...Object.values(counts));
   const note = mode === 'price' ? (PX('legendNote') || '')
     : mode !== 'tenure' ? `<div class="small muted" style="padding:4px 8px"><span class="swatch sq" style="background:#334155"></span> ${t('block')} (A–G2) — ${LANG === 'pt' ? 'apartamentos agrupados por prédio' : 'apartments grouped by block'}</div>` : '';
-  $('#legend').innerHTML = legendCats(mode).filter(x => counts[x.c]).map(({ c, col, label }) => {
-    return `<button data-cat="${esc(c)}" class="${S.hidden[mode].has(c) ? 'off' : ''}"><span class="swatch ${c === 'Apartment' ? 'sq' : ''}" style="background:${col}"></span><span>${esc(label)}</span><span class="count">${counts[c]}</span></button>
-      <div class="bar"><i style="width:${counts[c] / max * 100}%;background:${col}"></i></div>`;
-  }).join('') + note;
-  $$('#legend button').forEach(b => b.addEventListener('click', () => {
-    const c = b.dataset.cat, set = S.hidden[S.mode];
-    set.has(c) ? set.delete(c) : set.add(c);
-    renderLegend(); buildMarkers(); reselect();
-  }));
+  $('#legend').innerHTML = legendCats(mode).map(({ c, col, label }) =>
+    `<button type="button" data-cat="${esc(c)}" aria-pressed="${on.has(c)}" class="${on.size && !on.has(c) ? 'off' : ''}"><span class="swatch ${c === 'Apartment' ? 'sq' : ''}" style="background:${col}"></span><span>${esc(label)}</span><span class="count">${counts[c] || 0}</span></button>
+      <div class="bar"><i style="width:${(counts[c] || 0) / max * 100}%;background:${col}"></i></div>`).join('') + note;
 }
 function reselect() { map.removeLayer(selRing); if (S.sel && S.sel.type === 'h' && markers.has(S.sel.id) && map.hasLayer(layers.homes)) selRing.addTo(map); }
 function renderSheets() {
@@ -600,6 +607,26 @@ function openSheet(id) {
   const all = ['gfp1', 'gfp2', 'gfp3', 'gfp4', 'gfp5', 'gfp6', 'gfp7', 'gfp8', 'gfp9', 'gfp10', 'gfp11', 'gfp12', 'site1A', 'site1B', 'masterplan', 'phasing'];
   openLightbox(all.map(s => ({ src: `assets/sheets/${s}.jpg`, label: sheetName(s) })), all.indexOf(id), 'Ravensbourne Place');
 }
+
+/* ---------------- filters (assets/filters.js) ---------------- */
+const matching = () => D.homes.filter(Filters.matches);
+const at = h => { const b = h.kind === 'apartment' ? D.blockById.get('blk:' + h.block) : h; return b && b.lat ? [b.lat, b.lon] : null; };
+const filterApi = {
+  get map() { return map; }, lang: () => LANG, esc, nf, area,
+  homes: () => D.homes, value: h => PX('value', h) || 0, money: v => PX('money', v) || nf(v),
+  priceCat: h => PX('catOf', h), priceCats: () => PX('cats') || [], priceReady: () => pricesReady,
+  typeName: v => tm('type', v), types: () => Object.keys(TYP), bedsName: v => t('beds_n', +v),
+  color: (k, v) => ({ beds: BED, tenure: TEN, type: TYP })[k][v],
+  replaceUrl(u) { hashLock = true; history.replaceState(null, '', u); setTimeout(() => { hashLock = false; }, 0); },
+  onChange() { buildMarkers(); reselect(); renderLegend(); renderStats(); renderList(); markTenures(); onZoom(); },
+  fit() { const pts = matching().map(at).filter(Boolean); if (pts.length) fitView(L.latLngBounds(pts)); },
+  showList,
+};
+function showList() {
+  if (phone() && $('#detail').classList.contains('open')) closeDetail();
+  switchTab('list');
+}
+function onlyWheelchair() { Filters.clear(); Filters.setWheel(true); if (phone()) closeDetail(); filterApi.fit(); }
 
 /* search */
 function initSearch() {
@@ -631,9 +658,9 @@ function initSearch() {
 /* ---------------- phases tab ---------------- */
 function renderPhases() {
   const P = D.project, Y0 = 2027, Y1 = 2050, pct = y => (y - Y0) / (Y1 - Y0) * 100;
-  const ganttRow = (label, years, color) => {
+  const ganttRow = (label, years, color, id) => {
     const a = Math.min(...years), b = Math.max(...years);
-    return `<div class="row"><span class="small" style="font-weight:600">${label}</span><div class="track">
+    return `<div class="row"${id ? ` data-row="${id}"` : ''}><span class="small" style="font-weight:600">${label}</span><div class="track">
       ${years.length > 1 ? `<div class="seg-bar" style="left:${pct(a)}%;width:${pct(b) - pct(a)}%;background:${color};opacity:.35"></div>` : ''}
       ${years.map(y => `<div class="seg-bar" title="${y}" style="left:calc(${pct(y)}% - 6px);width:12px;background:${color}"></div>`).join('')}</div></div>`;
   };
@@ -643,22 +670,25 @@ function renderPhases() {
     <section><p style="margin:0">${t('phases_intro', P.totals.homes_max, P.totals.start, P.totals.completion)}</p></section>
     <section>
       <h4 class="sec-title">${t('programme')}</h4>
+      <div class="years"><button type="button" class="icon-btn" id="y-play"></button><div class="seg">${[0, ...P.programme.map(x => x.year)].map(y => `<button type="button" data-year="${y}">${y || t('y_now')}</button>`).join('')}</div></div>
+      <p class="year-now" id="y-now" aria-live="polite"></p>
       <div class="card gantt">
         ${ganttRow(t('enabling'), [2028], '#64748b')}
-        ${P.phases.map(p => ganttRow(t('phase_n', p.id), p.construction, p.color)).join('')}
-        <div class="axis"><span></span><div class="ticks">${[2028, 2035, 2040, 2045, 2049].map(y => `<span style="left:${pct(y)}%">${y}</span>`).join('')}</div></div>
+        ${P.phases.map(p => ganttRow(t('phase_n', p.id), p.construction, p.color, p.id)).join('')}
+        <div class="axis"><span></span><div class="ticks">${P.programme.map(x => `<span style="left:${pct(x.year)}%">${x.year}</span>`).join('')}</div></div>
+        <div class="year-line" id="y-line"><i></i></div>
       </div>
       <p class="small muted" style="margin:8px 0 0">${esc(LANG === 'pt' ? P.programme_note_pt : P.programme_note_en)}</p>
     </section>
     <section>
       ${P.phases.map(p => {
         const st = phaseStats(p.id);
-        return `<div class="phase-card" data-phase="${p.id}">
+        return `<div class="phase-card" data-phase="${p.id}" role="button" tabindex="0">
           <header><span class="num" style="background:${p.color}">${p.id}</span><div><h3>${esc(LANG === 'pt' ? p.title_pt : p.title_en)}</h3></div></header>
           <p>${esc(LANG === 'pt' ? p.desc_pt : p.desc_en)}</p>
           <div class="meta">${st.area ? `<span class="pill ghost">${t('area_ha', st.area)}</span>` : ''}
             <span class="pill ghost">${p.id === '1' ? t('homes_n', D.homes.length) : t('homes_tbd')}</span>
-            <span class="pill ghost">${p.construction[0]}–${p.construction[p.construction.length - 1]}</span></div>
+            <span class="pill ghost">${[...new Set([p.construction[0], p.construction[p.construction.length - 1]])].join('–')}</span></div>
         </div>`;
       }).join('')}
     </section>
@@ -666,17 +696,57 @@ function renderPhases() {
       <h4 class="sec-title">${t('tenure_split')}</h4>
       <div class="card">
         <div class="mini-bars" style="height:14px;margin:0 0 10px">${ten.map(x => `<i style="width:${x.n / D.homes.length * 100}%;background:${TEN[x.k]}"></i>`).join('')}</div>
-        ${ten.map(x => `<div class="toggle-row" style="padding:5px 0"><span><span class="swatch" style="background:${TEN[x.k]}"></span> ${esc(tm('tenure_long', x.k))}</span><b>${x.n}</b></div>`).join('')}
+        ${ten.map(x => `<button type="button" class="ten-row" data-ten="${x.k}" title="${esc(t('ten_tip'))}"><span class="swatch" style="background:${TEN[x.k]}"></span><span>${esc(tm('tenure_long', x.k))}</span><b>${x.n}</b></button>`).join('')}
       </div>
     </section>
     <section>
-      <h4 class="sec-title">${t('sources')}</h4>
-      <ul class="doc-list">${P.sources.filter(s => s.id).map(s => `<li><span class="ext">PDF</span><a href="${docUrl(s.id)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul>
+      <details class="cx-fold"><summary>${t('sources')}</summary>
+      <ul class="doc-list">${P.sources.filter(s => s.id).map(s => `<li><span class="ext">PDF</span><a href="${docUrl(s.id)}" target="_blank" rel="noopener">${esc(s.label)}</a></li>`).join('')}</ul></details>
     </section>`;
-  $$('#tab-phases [data-phase]').forEach(c => c.addEventListener('click', () => { showPhase(c.dataset.phase); zoomPhase(c.dataset.phase); }));
+  $$('#tab-phases [data-phase]').forEach(c => {
+    c.addEventListener('click', () => { showPhase(c.dataset.phase); zoomPhase(c.dataset.phase); });
+    c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); c.click(); } });
+  });
+  $$('#tab-phases [data-ten]').forEach(b => b.addEventListener('click', () => {
+    playYears(false); setYear(0); $('#mode-seg [data-mode="tenure"]').click();
+    Filters.only('tenure', b.dataset.ten); filterApi.fit();
+  }));
+  markTenures();
+  $$('#tab-phases [data-year]').forEach(b => b.addEventListener('click', () => { playYears(false); setYear(+b.dataset.year, true); }));
+  $('#y-play').addEventListener('click', () => playYears(!yearTimer));
+  $('#y-line').style.setProperty('--y0', Y0); $('#y-line').style.setProperty('--span', Y1 - Y0);
+  drawYear();
+}
+const markTenures = () => $$('#tab-phases [data-ten]').forEach(b => b.setAttribute('aria-pressed', Filters.has('tenure', b.dataset.ten)));
+let yearTimer = 0;
+function drawYear() {
+  const x = D.project.programme.find(p => p.year === year), line = $('#y-line'); if (!line) return;
+  $$('#tab-phases [data-year]').forEach(b => { const on = +b.dataset.year === year; b.classList.toggle('active', on); b.setAttribute('aria-pressed', on); });
+  $('#y-now').innerHTML = x ? `<b>${esc(LANG === 'pt' ? x.label_pt : x.label_en)}</b>` : `${t('y_today')} ${t('y_hint')}`;
+  line.classList.toggle('hidden', !year); line.style.setProperty('--y', year);
+  $$('#tab-phases [data-row]').forEach(r => { r.className = 'row ' + phaseIn(r.dataset.row); });
+  const b = $('#y-play'); b.innerHTML = yearTimer ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M8 5v14M16 5v14"/></svg>' : '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5l11 7-11 7z"/></svg>';
+  b.title = t(yearTimer ? 'y_pause' : 'y_play'); b.setAttribute('aria-label', b.title);
+}
+// the map shows which phases would be under construction in that year
+function setYear(y, fit) {
+  const was = year; year = y;
+  document.body.classList.toggle('year-on', !!y);   // today's Council markers make no sense on a future year
+  if (y && !$('#ly-phases').checked) $('#ly-phases').click();
+  if (y && fit && !was) { if ($('#detail').classList.contains('open')) closeDetail(); fitView(D.allBounds); }
+  onZoom(); drawYear();
+}
+function playYears(on) {
+  clearInterval(yearTimer); yearTimer = 0;
+  if (on) {
+    const ys = D.project.programme.map(x => x.year), step = () => { const i = ys.indexOf(year); setYear(ys[i + 1], true); if (i + 1 >= ys.length - 1) playYears(false); };
+    if (year === ys[ys.length - 1]) year = 0;
+    yearTimer = setInterval(step, 2600); step();
+  }
+  drawYear();
 }
 
-/* ---------------- updates tab ---------------- */
+/* ---------------- status chip (the Updates tab is assets/council.js) ---------------- */
 function statusInfo() {
   const a = D.planning.application;
   const meetings = (D.planning.committee?.meetings || []);
@@ -695,173 +765,39 @@ function renderStatusChip() {
   if (matchMedia('(max-width: 900px)').matches) $('#status-chip-text').textContent = statusInfo().cls === 'decided' ? s.text : (D.planning.application.status === 'Valid' ? t('status_valid') : D.planning.application.status);
   chip.onclick = () => switchTab('updates');
 }
-function commentsChart() {
-  const c = D.planning.comments, months = Object.keys(c.by_month);
-  const W = 340, H = 160, pad = 26, top = 14, bw = (W - pad - 6) / months.length * .62;
-  const max = Math.max(...months.map(m => Object.values(c.by_month[m]).reduce((a, b) => a + b, 0)));
-  const y = v => (H - 20 - top) * v / max;
-  const bars = months.map((m, i) => {
-    const d = c.by_month[m], x = pad + (i + .5) * (W - pad - 6) / months.length - bw / 2;
-    const o = d.Object || 0, s = d.Support || 0, r = Object.values(d).reduce((a, b) => a + b, 0) - o - s;
-    let yy = H - 18;
-    const seg = (v, col) => { if (!v) return ''; const h = y(v); yy -= h; return `<rect x="${x}" y="${yy}" width="${bw}" height="${h}" fill="${col}" rx="2"><title>${v}</title></rect>`; };
-    const lbl = new Date(m + '-15').toLocaleDateString(LANG === 'pt' ? 'pt-BR' : 'en-GB', { month: 'short' });
-    return seg(o, '#e11d48') + seg(s, '#16a34a') + seg(r, '#94a3b8') +
-      `<text x="${x + bw / 2}" y="${H - 4}" font-size="10" text-anchor="middle" fill="currentColor" opacity=".6">${lbl}</text>` +
-      `<text x="${x + bw / 2}" y="${yy - 3}" font-size="9.5" text-anchor="middle" fill="currentColor" opacity=".75">${nf(o + s + r)}</text>`;
-  }).join('');
-  const gy = f => H - 18 - (H - 20 - top) * f;
-  const grid = [0, .5, 1].map(f => `<line x1="${pad}" x2="${W}" y1="${gy(f)}" y2="${gy(f)}" stroke="currentColor" opacity=".1"/>` +
-    `<text x="${pad - 4}" y="${gy(f) + 3}" font-size="9" text-anchor="end" fill="currentColor" opacity=".5">${nf(Math.round(max * f))}</text>`).join('');
-  return `<div class="chart"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${t('comments')}">${grid}${bars}</svg>
-    <div class="legend-inline"><span><span class="swatch sq" style="background:#e11d48"></span> ${t('object')}</span><span><span class="swatch sq" style="background:#16a34a"></span> ${t('support')}</span><span><span class="swatch sq" style="background:#94a3b8"></span> ${t('other')}</span></div></div>`;
-}
-function docItem(d) {
-  return `<li><span class="ext">${esc((d.ext || '').toUpperCase())}</span><a href="${esc(d.url)}" target="_blank" rel="noopener">${esc(d.title)}</a><span class="date">${fmtDate(d.published)}</span></li>`;
-}
-function renderUpdates() {
-  const pl = D.planning, a = pl.application, P = D.project;
-  const today = new Date().toISOString().slice(0, 10);
-  const meetings = (pl.committee?.meetings || []).filter(m => m.date >= today);
-  const notes = P.decision_notes.map(n => `<li>${esc(n[LANG] || n.pt)}</li>`).join('');
-  const s = statusInfo();
-  // timeline: key dates + documents grouped by publication date (newest first)
-  const byDate = {};
-  pl.documents.forEach(d => { (byDate[d.published] ||= []).push(d); });
-  const events = Object.entries(byDate).map(([date, docs]) => ({ date, docs }));
-  const keyEv = [
-    { date: a.received_date, title: t('received'), cls: 'done' },
-    { date: a.valid_date, title: t('validated'), cls: 'done' },
-    { date: a.consultation_deadline, title: t('consult_deadline'), cls: 'done' },
-  ];
-  const fei = pl.documents.find(d => /Further Environmental Information/i.test(d.title));
-  if (fei) keyEv.push({ date: fei.published, title: t('fei'), cls: 'done', doc: fei });
-  const merged = [...events.map(e => ({ ...e, kind: 'docs' })), ...keyEv.filter(k => k.date).map(k => ({ ...k, kind: 'key' }))]
-    .sort((x, y) => y.date.localeCompare(x.date) || (x.kind === 'key' ? -1 : 1));
-  const shown = merged.slice(0, 26);
-  const tl = `<div class="tl-item future"><div class="when">—</div><div class="what">${a.decision ? `${t('decision')}: ${esc(a.decision)}` : t('decision_tbd')}</div></div>
-    <div class="tl-item now"><div class="when">${fmtDate(today)}</div><div class="what">${t('today')}</div></div>` +
-    shown.map(e => e.kind === 'key'
-      ? `<div class="tl-item ${e.cls}"><div class="when">${fmtDate(e.date)}</div><div class="what">${esc(e.title)}</div>${e.doc ? `<ul class="doc-list">${docItem(e.doc)}</ul>` : ''}</div>`
-      : `<div class="tl-item"><div class="when">${fmtDate(e.date)}</div><div>${t('docs_published', e.docs.length)}</div>
-          <details><summary>${esc(e.docs.slice(0, 2).map(d => d.title).join(' · ').slice(0, 90))}${e.docs.length > 2 ? '…' : ''}</summary><ul class="doc-list">${e.docs.map(docItem).join('')}</ul></details></div>`).join('');
-  const noteOf = u => LANG === 'pt' ? (u.note_pt || u.note_en) : (u.note_en || u.note_pt);
-  const paras = txt => String(txt).split('\n').map(x => `<p>${esc(x)}</p>`).join('');
-  const featured = D.updates.find(noteOf);
-  const changes = featured ? `<section id="what-changed">
-      <h4 class="sec-title">${t('what_changed', fmtDate(featured.fetched_at))}</h4>
-      <div class="changes-card">${paras(noteOf(featured)).replace('<p>', '<p class="lead">')}</div>
-    </section>` : '';
-  const log = D.updates.length ? D.updates.map(u => {
-    const nd = u.changes?.new_documents || [];
-    return `<div class="log-entry">
-      <div class="when">${fmtDateTime(u.fetched_at)}</div>
-      <p>${esc(LANG === 'pt' ? u.summary_pt : u.summary_en)}</p>
-      ${noteOf(u) ? (u === featured ? `<div class="analyst"><b>${t('analyst')}:</b> <a href="#t=updates" data-jump="what-changed">${t('see_above')}</a></div>`
-        : `<div class="analyst"><b>${t('analyst')}:</b> ${paras(noteOf(u))}</div>`) : ''}
-      ${nd.length ? `<details style="margin-top:6px"><summary class="small" style="cursor:pointer;color:var(--accent)">${t('new_docs', nd.length)}</summary><ul class="doc-list">${nd.map(docItem).join('')}</ul></details>` : ''}
-    </div>`;
-  }).join('') : `<p class="muted">${t('log_empty')}</p>`;
-  const cats = [...new Set(pl.documents.map(d => d.category))].sort();
-  const c = pl.comments, other = c.total - (c.by_stance.Object || 0) - (c.by_stance.Support || 0);
-  $('#tab-updates').innerHTML = `
-    <section>
-      <div class="status-card ${s.cls}">
-        <div class="small muted">${esc(a.reference)} · ${esc(a.applicant || '')}</div>
-        <div class="big">${a.decision ? esc(a.decision) : esc(a.status === 'Valid' ? t('status_valid') : a.status)}</div>
-        <div class="grid">
-          <div><span>${t('decision')}</span><b>${a.decision ? `${esc(a.decision)} · ${fmtDate(a.decision_date)}` : t('pending')}</b></div>
-          <div><span>${t('committee')}</span><b>${a.committee_date ? fmtDate(a.committee_date) : t('not_set')}</b></div>
-          <div><span>${t('sched')}</span><b>${a.scheduled_decision_date ? fmtDate(a.scheduled_decision_date) : t('not_set')}</b></div>
-          <div><span>${t('consult_end')}</span><b>${fmtDate(a.consultation_deadline)}</b></div>
-          <div><span>${t('earliest')}</span><b>${fmtDate(a.earliest_decision_date)}</b></div>
-          <div><span>${t('comments_open')}</span><b>${a.open_for_comments ? t('open') : t('closed')}</b></div>
-          <div><span>${t('officer')}</span><b>${esc(a.officer || '—')}</b></div>
-          <div><span>${t('last_fetch')}</span><b>${fmtDateTime(pl.fetched_at)}</b></div>
-        </div>
-        <div class="btn-row"><a class="btn" href="${esc(a.url)}" target="_blank" rel="noopener">${t('open_register')} ↗</a></div>
-      </div>
-    </section>
-    ${changes}
-    <section>
-      <h4 class="sec-title">${t('when_decided')}</h4>
-      <div class="card">
-        <ul class="reason-list" style="margin-top:0">${notes}</ul>
-        <h4 class="sec-title" style="margin-top:14px">${t('next_meetings')}</h4>
-        ${meetings.length ? meetings.map(m => {
-          const d = new Date(m.date + 'T12:00:00');
-          const st = m.mentions_application ? `<span class="pill" style="background:var(--ok-soft);color:var(--ok)">${t('agenda_hit')}</span>` : `<span class="small muted">${m.agenda_published ? t('agenda_pub') : t('agenda_none')}</span>`;
-          return `<div class="meeting"><div class="d"><b>${d.getDate()}</b><span>${d.toLocaleDateString(LANG === 'pt' ? 'pt-BR' : 'en-GB', { month: 'short' })}</span></div>
-            <div><a href="${esc(m.url)}" target="_blank" rel="noopener">${fmtDateLong(m.date)} · ${esc(m.time || '')}</a><br>${st}</div></div>`;
-        }).join('') : `<p class="muted small">—</p>`}
-      </div>
-    </section>
-    <section>
-      <h4 class="sec-title">${t('log')}</h4>
-      ${log}
-    </section>
-    <section>
-      <h4 class="sec-title">${t('comments')}</h4>
-      <div class="card">
-        <p style="margin:0 0 8px">${t('comments_total', c.total, c.by_stance.Object || 0, c.by_stance.Support || 0)}${other ? ` <span class="muted">(+${nf(other)} ${t('other').toLowerCase()})</span>` : ''}</p>
-        ${commentsChart()}
-      </div>
-    </section>
-    <section>
-      <h4 class="sec-title">${t('timeline')}</h4>
-      <div class="timeline">${tl}</div>
-    </section>
-    <section>
-      <h4 class="sec-title">${t('documents')}</h4>
-      <div class="filter-row"><input id="doc-q" placeholder="${esc(t('filter_ph'))}"><select id="doc-cat"><option value="">${t('all_cats')}</option>${cats.map(x => `<option>${esc(x)}</option>`).join('')}</select></div>
-      <div class="small muted" id="doc-count"></div>
-      <ul class="doc-list" id="doc-list"></ul>
-      <div class="btn-row"><button class="btn" id="doc-more">${t('show_more')}</button>
-        <a class="btn" href="${esc(a.files_url || a.url)}" target="_blank" rel="noopener">${t('all_docs_register')} ↗</a></div>
-    </section>`;
-  let limit = 30;
-  const renderDocs = () => {
-    const q = $('#doc-q').value.trim().toLowerCase(), cat = $('#doc-cat').value;
-    const list = pl.documents.filter(d => (!cat || d.category === cat) && (!q || d.title.toLowerCase().includes(q)));
-    $('#doc-count').textContent = t('docs_count', Math.min(limit, list.length), list.length);
-    $('#doc-list').innerHTML = list.slice(0, limit).map(docItem).join('');
-    $('#doc-more').classList.toggle('hidden', list.length <= limit);
-  };
-  $$('#tab-updates [data-jump]').forEach(l => l.addEventListener('click', e => { e.preventDefault(); $('#' + l.dataset.jump)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
-  $('#doc-q').addEventListener('input', () => { limit = 30; renderDocs(); });
-  $('#doc-cat').addEventListener('change', () => { limit = 30; renderDocs(); });
-  $('#doc-more').addEventListener('click', () => { limit += 50; renderDocs(); });
-  renderDocs();
-}
-function updatesBadge() {
-  const latest = D.updates[0]?.fetched_at, seen = store.get('rp-seen-update', '');
-  const b = $('#upd-badge');
-  b.textContent = t('new_badge');
-  b.classList.toggle('hidden', !latest || latest <= seen);
-}
 
 /* ---------------- list tab ---------------- */
 let sortKey = 'id', sortDir = 1;
 function initList() {
-  const opt = (sel, label, vals, fmt) => { $(sel).innerHTML = `<option value="">${label}</option>` + vals.map(v => `<option value="${esc(v)}">${esc(fmt ? fmt(v) : v)}</option>`).join(''); };
-  opt('#f-beds', t('all_beds'), ['1', '2', '3', '4', '5'], v => t('beds_n', +v));
-  opt('#f-tenure', t('all_tenure'), Object.keys(TEN), v => tm('tenure', v));
-  opt('#f-type', t('all_types'), Object.keys(TYP), v => tm('type', v));
-  opt('#f-phase', t('all_phases'), ['1A', '1B'], v => t('phase_n', v));
-  ['#f-q', '#f-beds', '#f-tenure', '#f-type', '#f-phase'].forEach(s => { $(s).oninput = renderList; $(s).onchange = renderList; });
-  $$('#list-table th').forEach(th => th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; renderList(); });
-  renderList();
+  const q = $('#f-q');
+  q.addEventListener('input', () => Filters.setQ(q.value));
+  $('#f-view').addEventListener('change', renderList);
+  $('#f-chips').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; 'clear' in b.dataset ? Filters.clear() : Filters.drop(b.dataset.k, b.dataset.v); });
+  $$('#list-table [data-k]').forEach(th => {
+    th.tabIndex = 0;
+    th.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); th.click(); } };
+    th.onclick = () => { const k = th.dataset.k; sortDir = sortKey === k ? -sortDir : 1; sortKey = k; renderList(); };
+  });
+  const body = $('#list-table tbody'), idOf = e => e.target.closest('tr[data-id]')?.dataset.id;
+  body.addEventListener('click', e => { const id = idOf(e); if (id) select('h', id, { fly: true }); });
+  body.addEventListener('mouseover', e => { const h = D.byId.get(idOf(e)), ll = h && at(h); if (ll) hoverRing.setLatLng(ll).setRadius(markerRadius() + 6).addTo(map); else map.removeLayer(hoverRing); });
+  body.addEventListener('mouseleave', () => map.removeLayer(hoverRing));
 }
 function renderList() {
-  const q = $('#f-q').value.trim().toUpperCase(), fb = $('#f-beds').value, ft = $('#f-tenure').value, fy = $('#f-type').value, fp = $('#f-phase').value;
-  const rows = D.homes.filter(h => (!fb || String(h.beds) === fb) && (!ft || h.tenure === ft) && (!fy || h.plot_type === fy) && (!fp || h.phase === fp) &&
-    (!q || h.id.toUpperCase().includes(q) || (h.housetype || '').toUpperCase() === q || (h.housetype || '').toUpperCase().includes(q)));
-  const val = h => sortKey === 'area' ? (area(h) || 0) : sortKey === 'value' ? (PX('value', h) || 0) : (h[sortKey] ?? '');
+  const view = $('#f-view').checked && map.getBounds(), rows = matching().filter(h => { const ll = view && at(h); return !view || (ll && view.contains(ll)); });
+  const val = h => sortKey === 'area' ? (area(h) || 0) : sortKey === 'value' ? (PX('value', h) || 0) : sortKey === 'plot_type' ? tm('type', h.plot_type) : sortKey === 'tenure' ? tm('tenure', h.tenure) : (h[sortKey] ?? '');
   rows.sort((a, b) => (val(a) > val(b) ? 1 : val(a) < val(b) ? -1 : 0) * sortDir);
-  $('#f-count').textContent = t('list_count', rows.length, D.homes.length);
-  $('#list-table tbody').innerHTML = rows.map(h => `<tr data-id="${esc(h.id)}"><td><span class="swatch" style="background:${colorOf(h)}"></span> ${esc(h.id)}</td><td class="num">${PX('short', h) || '—'}</td><td>${h.beds}</td>
-    <td>${esc(tm('type', h.plot_type))}</td><td>${esc(tm('tenure', h.tenure))}</td><td>${area(h) || '—'}</td><td>${h.phase}</td></tr>`).join('');
-  $$('#list-table tbody tr').forEach(tr => tr.onclick = () => select('h', tr.dataset.id, { fly: true }));
+  if (document.activeElement !== $('#f-q')) $('#f-q').value = Filters.state.q;
+  const chips = Filters.chips();
+  $('#f-chips').innerHTML = chips.map(c => `<button type="button" class="chip" data-k="${c.k}" data-v="${esc(c.v)}">${esc(c.label)} <span aria-hidden="true">✕</span></button>`).join('') + (chips.length > 1 ? `<button type="button" class="link-btn" data-clear>${t('list_clear')}</button>` : '');
+  $('#f-count').textContent = rows.length ? t('list_count', rows.length, D.homes.length) : t('list_none');
+  $$('#list-table th').forEach(th => th.removeAttribute('aria-sort'));
+  $$('#list-table [data-k]').forEach(b => {
+    const on = b.dataset.k === sortKey; b.classList.toggle('sorted', on); b.classList.toggle('desc', on && sortDir < 0);
+    if (on) b.closest('th').setAttribute('aria-sort', sortDir > 0 ? 'ascending' : 'descending');
+  });
+  $('#list-table tbody').innerHTML = rows.map(h => `<tr data-id="${esc(h.id)}"><td><span class="swatch" style="background:${colorOf(h)}"></span> ${esc(h.id)}</td><td class="num">${PX('short', h) || '—'}</td><td class="num">${h.beds}</td><td class="num">${area(h) || '—'}</td>
+    <td>${esc(tm('type', h.plot_type))}<small>${esc(tm('tenure', h.tenure))}</small></td></tr>`).join('');
 }
 
 /* ---------------- tabs / i18n / theme ---------------- */
@@ -875,7 +811,9 @@ function switchTab(name) {
   TABS.forEach(n => $('#tab-' + n).classList.toggle('hidden', n !== name));
   if (!$('#detail').classList.contains('open')) setHash(tabHash(name));
   if (name === 'prices') PX('renderTab', $('#tab-prices'));
-  if (name === 'updates' && D.updates[0]) { store.set('rp-seen-update', D.updates[0].fetched_at); updatesBadge(); }
+  if (name === 'list') renderList();
+  if (name !== 'phases' && year) { playYears(false); setYear(0); }
+  Council.onTab(name); onZoom();
   const sb = $('#sidebar'); if (sb.classList.contains('collapsed')) sb.classList.remove('collapsed');
 }
 function applyLang() {
@@ -885,10 +823,9 @@ function applyLang() {
   $$('[data-ta]').forEach(el => { el.setAttribute('aria-label', t(el.dataset.ta)); el.title = t(el.dataset.ta); });
   $$('#lang-seg button').forEach(b => b.classList.toggle('active', b.dataset.lang === LANG));
   $('#map-hint').textContent = t('hint');
-  $$('#base-seg button').forEach(b => { b.textContent = t(b.dataset.b === 'map' ? 'map' : 'satellite'); });
   $('#about-data').textContent = t('about', fmtDate(D.planning.fetched_at));
-  renderStats(); renderLegend(); renderSheets(); renderPhases(); renderUpdates(); renderStatusChip(); initList(); updatesBadge();
-  map.removeLayer(layers.parcelLabels); onZoom();   // map labels in the new language
+  renderStats(); renderLegend(); renderSheets(); renderPhases(); renderStatusChip(); renderList(); Filters.paint(); Council.onLang();
+  onZoom();   // map labels in the new language
   sun?.setLang(LANG);
   PX('onLang');
   if (S.sel) { const s = S.sel; S.sel = null; select(s.type, s.id, { unit: s.unit }); }
@@ -910,12 +847,13 @@ function readHash() {
   if (hashLock) return;
   const bare = location.hash.slice(1);
   if (TABS.includes(bare)) { switchTab(bare); return; }
-  const m = /^#(h|b|p|t)=(.+)$/.exec(location.hash);
+  const m = /^#(h|b|p|t|u)=(.+)$/.exec(location.hash);
   if (!m) return;
   const v = decodeURIComponent(m[2]);
   if (m[1] === 'h' && D.byId.has(v)) select('h', v, { fly: true });
   else if (m[1] === 'b' && D.blockById.has(v)) select('b', v, { fly: true });
-  else if (m[1] === 'p') { showPhase(v); zoomPhase(v); }
+  else if (m[1] === 'u' && Council.has(v)) select('u', v, { fly: true });
+  else if (m[1] === 'p' && D.project.phases.some(x => x.id === v)) { showPhase(v); zoomPhase(v); }
   else if (m[1] === 't') switchTab(v);
 }
 
@@ -1009,9 +947,18 @@ function initPrices() {
     select: (type, id, o) => select(type, id, o),
     switchTab: name => switchTab(name),
     // the market data arrived (or failed): redraw what shows estimates
-    onReady() { refreshDetail(); renderLegend(); renderList(); },
+    onReady() { pricesReady = !!PX('cats')?.length; refreshDetail(); filterApi.onChange(); Filters.paint(); },
     setMode(mode) { $(`#mode-seg [data-mode="${mode}"]`)?.click(); },
   });
+}
+
+/* ---------------- council news (assets/council.js) ---------------- */
+function initCouncil() {
+  Council.init({
+    map, D, store, esc, nf, fmtDate, fmtDateTime, phone, fitView, openDetail, closeDetail, switchTab, select, setDim, onlyWheelchair,
+    lang: () => LANG, emphasis: setEmphasis, closeSun: () => sun?.close(),
+  });
+  $('.sun-toggle')?.addEventListener('click', () => Council.closeStory(), true);   // one panel at a time at the foot of the map
 }
 
 /* ---------------- wiring ---------------- */
@@ -1039,11 +986,13 @@ function initUI() {
   }));
   $$('#lang-seg button').forEach(b => b.addEventListener('click', () => { LANG = b.dataset.lang; store.set('rp-lang', LANG); applyLang(); }));
   $('#d-close').addEventListener('click', closeDetail);
+  $('#legend').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) Filters.toggle(S.mode, b.dataset.cat); });
   const toggle = (id, layer, extra) => $(id).addEventListener('change', e => { e.target.checked ? layer().addTo(map) : map.removeLayer(layer()); extra && extra(e.target.checked); onZoom(); });
   toggle('#ly-drawings', () => layers.drawings);
   toggle('#ly-phases', () => layers.phases, on => { on ? layers.phaseLabels.addTo(map) : map.removeLayer(layers.phaseLabels); if (on) { layers.phases.bringToBack(); raiseHomes(); } });
   toggle('#ly-parcels', () => layers.parcels);
   toggle('#ly-homes', () => layers.homes, on => { if (!on) map.removeLayer(selRing); });
+  $('#ly-council').addEventListener('change', e => Council.layer(e.target.checked));
   $('#ly-opacity').addEventListener('input', e => layers.drawings.setOpacity(e.target.value / 100));
   const sb = $('#sidebar');
   // mirror the mobile sheet state on <body> so map controls can sit above the sheet
@@ -1064,11 +1013,16 @@ function initUI() {
 
 load().then(() => {
   initTheme();
+  Filters.bind(filterApi);
+  Filters.readUrl(D.homes);
   initMap();
+  Filters.init(filterApi);
   initUI();
   initSun();
   initSearch();
+  initList();
   initLightbox();
+  initCouncil();
   applyLang();
   initPrices();   // registers the price module; it fetches data/market/*.json once the map is idle
   readHash();

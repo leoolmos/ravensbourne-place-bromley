@@ -60,28 +60,6 @@
  "programme_note_en": "Indicative programme used for the environmental assessment (ES Chapter C, Table C4.1): these are assessment years, not committed dates.",
  "phase_count_note_pt": "Contagem por parcela no Plot Schedule: 1A = 456, 1B = 122. O ES (Cap. C, §C3.9) cita 458 e 120.",
  "phase_count_note_en": "Count by parcel in the Plot Schedule: 1A = 456, 1B = 122. The ES (Chapter C, §C3.9) quotes 458 and 120.",
- "decision_notes": [
-  {
-   "pt": "O registro do Council não mostra data de comitê nem data agendada de decisão (campos vazios). Status atual: \"Valid\", ou seja, em análise.",
-   "en": "The Council register shows no committee date and no scheduled decision date (fields empty). Current status: \"Valid\", i.e. under consideration."
-  },
-  {
-   "pt": "Pedidos deste porte são decididos pelo Development Control Committee. Este painel verifica as pautas das próximas reuniões a cada fetch; ver datas abaixo.",
-   "en": "Applications of this size are decided by the Development Control Committee. This page checks the agendas of upcoming meetings on every fetch; see dates below."
-  },
-  {
-   "pt": "Prazo legal para pedidos com Estudo de Impacto Ambiental: 16 semanas após a validação (16/06/2026), ou seja, 06/10/2026. Já passou; em projetos grandes é comum o prazo ser prorrogado por acordo com o requerente.",
-   "en": "Statutory period for EIA applications: 16 weeks from validation (16 Jun 2026), i.e. 6 Oct 2026. It has passed; for large schemes the period is commonly extended by agreement with the applicant."
-  },
-  {
-   "pt": "Em 24/09/2026 o requerente enviou \"Further Environmental Information\" (FEI), em resposta à revisão independente do Estudo Ambiental feita pela Sweco para o Council. Informação ambiental adicional desse tipo, quando substancial, precisa ser publicada e aberta a comentários por pelo menos 30 dias antes da decisão.",
-   "en": "On 24 Sep 2026 the applicant submitted Further Environmental Information (FEI), responding to the independent review of the Environmental Statement carried out by Sweco for the Council. Substantive additional environmental information of this kind must be publicised and open for comment for at least 30 days before a decision."
-  },
-  {
-   "pt": "Por ter mais de 150 casas e ficar em Green Belt, o pedido é referível ao Mayor of London (GLA). Se o comitê votar a favor ou contra, o Mayor tem ainda uma etapa \"Stage 2\" (14 dias) antes de a decisão ser emitida.",
-   "en": "With more than 150 homes and a Green Belt site, the application is referable to the Mayor of London (GLA). Whatever the committee resolves, the Mayor then has a \"Stage 2\" step (14 days) before the decision is issued."
-  }
- ],
  "sources": [
   {"label": "ES Vol 1 — Chapter C: Site and Scheme Description", "id": "068Tv00000eR8ddIAC"},
   {"label": "ES Vol 2 — Appendix C4: Illustrative Phasing Strategy", "id": "068Tv00000eReLqIAK"},

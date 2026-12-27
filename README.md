@@ -18,12 +18,27 @@ Hayes Farm / Rookery Estates, Bromley. Pedido de planejamento **26/02199/OUT** n
   - as **fachadas** e a **planta**, em alta resolução e com zoom;
   - para os 9 prédios (A–G2), a lista de apartamentos por andar, com a área útil de cada um;
   - nas 40 unidades para cadeirante (M4(3)), o layout-tipo da unidade (M4(3) Units Schedule, dez/2026).
+- **Filtros sobre o mapa**, que se combinam: quartos, modalidade (*tenure*), tipo, preço, fase, quadra, área
+  mínima e apartamentos para cadeirantes. Cada opção mostra quantos imóveis sobram, e a barra traz a mediana de
+  preço e a área média da seleção. A legenda, o nome das quadras no mapa e as modalidades na aba *Fases* também
+  filtram ao clicar. Quem fica fora do filtro vira um ponto apagado, e a *Lista* segue os mesmos filtros (com a
+  opção de mostrar só o que aparece no mapa).
+- **Atualizações do Council em linguagem simples**:
+  - **história guiada no mapa**: do pedido de junho de 2026 até hoje, em passos com ▶ play;
+  - **onde o pedido está**: as 8 etapas da decisão, com a atual destacada e a próxima reunião do Development
+    Control Committee (com a pauta checada todo dia);
+  - **o que mudou**: por 7 dias, 30 dias, tudo ou um mês, com filtro por assunto (trânsito, natureza, água…) e por
+    quem fala (Berkeley, órgãos oficiais, moradores). Cada documento aparece com um nome legível, a data e a
+    fonte;
+  - **14 lugares marcados no mapa** (entradas, travessias, faixa de ônibus, bacias, bosque…), com o que muda ali,
+    por que importa e os documentos de cada um;
+  - quem já deu parecer, o gráfico dos comentários do público e um glossário: os termos difíceis ficam
+    sublinhados e abrem a explicação ao clicar.
+- **Arquivos originais recolhidos**: a lista completa do registro, com busca e link, fica fechada no fim da aba
+  *Atualizações*; as pranchas em PDF, no fim da aba *Explorar*.
 - **Fases 1–4**, vetorizadas do *Illustrative Phasing Strategy*, com o cronograma indicativo
-  2028–2049 (ES, Cap. C). Mostra também as parcelas da Fase 1 (R-S01 … R-S15).
-- **Atualizações**: o status do pedido, o resumo do que mudou (cartão *O que mudou*, a partir da nota de
-  análise mais recente), as datas-chave, as próximas reuniões do Development Control
-  Committee (com a pauta checada) e o histórico de cada *fetch*. Inclui ainda uma linha do tempo dos
-  documentos, um gráfico dos comentários públicos e a lista dos 332+ documentos com link direto.
+  2028–2049 (ES, Cap. C). Escolha um ano, ou dê ▶ play, para ver no mapa o que estará em obra. Mostra também as
+  quadras da Fase 1 (R-S01 … R-S15).
 - **☀ Sol — trajetória do sol ao longo do ano**: botão no mapa que abre uma timeline com ▶ play.
   - Modo *Ano*: o sol percorre o arco de cada dia enquanto as datas avançam; clique em "jan" e
     dê play.
@@ -47,12 +62,13 @@ Hayes Farm / Rookery Estates, Bromley. Pedido de planejamento **26/02199/OUT** n
   - na aba *Preços*: como funciona, precisão, prêmio de imóvel novo, tabela por tipo e quartos,
     gráfico de £/m², vendas e anúncios da região, imóveis novos da Berkeley à venda, premissas de
     custo e fontes. **É uma estimativa indicativa, não uma avaliação nem oferta.**
-- Busca por plot ou prédio, cores por quartos, tenure, tipo ou preço, filtros, lista completa e PT/EN.
+- Busca por plot ou prédio, cores por quartos, modalidade, tipo ou preço, lista completa e PT/EN.
   Funciona no celular.
 - **Links diretos**: cada aba tem o seu link, que aparece na barra de endereço ao trocar de aba; o botão 🔗 ao lado
   das abas copia o link (no celular, abre o menu de compartilhar).
   - abas: `#t=explore`, `#t=prices`, `#t=phases`, `#t=updates`, `#t=list` (também `#updates`, `#prices` etc.);
-  - casa ou apartamento `#h=R-S12_034`, prédio `#b=blk:E`, fase `#p=2`.
+  - casa ou apartamento `#h=R-S12_034`, prédio `#b=blk:E`, fase `#p=2`, lugar com novidade do Council `#u=woods`;
+  - filtros: `?beds=3,4&tenure=private&type=detached&price=2&phase=1a&parcel=r-s10&area=100&wheelchair=1&q=…`.
   Com uma ficha aberta, o link é o da ficha; ao fechá-la, volta a ser o da aba.
 
 ## Atualizar os dados do registro
@@ -63,7 +79,7 @@ python3 scripts/fetch_planning.py                         # busca e registra o q
 python3 scripts/fetch_planning.py --note-pt "…" --note-en "…"   # com nota de análise
 ```
 
-A nota de análise mais recente aparece no cartão *O que mudou*, no topo da aba Atualizações. Uma quebra de linha
+A nota de análise mais recente aparece em *O que mudou*, na aba Atualizações, recolhida. Uma quebra de linha
 (`\n`) na nota vira um novo parágrafo.
 
 O script lê, pela API do próprio portal:
@@ -80,6 +96,19 @@ commit do resultado. Também dá para rodar manualmente em *Actions → Update p
 
 O servidor do registro não envia o certificado intermediário da Sectigo. O script inclui esse
 certificado em `scripts/certs/` e o acrescenta ao bundle de CAs, então a verificação TLS continua completa.
+
+### Textos explicativos
+
+Os assuntos, lugares, etapas, passos da história, termos do glossário e nomes legíveis dos documentos ficam em
+`data/council.json`, em português e inglês. Os documentos novos entram sozinhos: cada um é ligado a um assunto, a um
+lugar e a um nome pelo título que tem no registro. Um título que nenhuma regra reconhece aparece como está no
+original. Para conferir as regras depois de uma atualização:
+
+```bash
+node scripts/test_council.mjs          # testes; com --list, mostra como cada documento foi lido
+```
+
+Os textos dizem o que cada documento é, a partir do título e da data. O conteúdo dos pareceres não é resumido.
 
 ## Atualizar as estimativas de preço
 
@@ -127,17 +156,21 @@ python3 scripts/market/build_estimates.py   # estimativa de cada imóvel + teste
 | Caminho | Conteúdo |
 |---|---|
 | `index.html`, `assets/app.js`, `assets/app.css` | O app (Leaflet 1.9.4 via CDN, sem build). |
+| `assets/filters.js`, `assets/filters.css` | Filtros combinados sobre o mapa e o painel de camadas. |
+| `assets/council.js`, `assets/council.css`, `assets/council-core.js` | Aba *Atualizações*, história guiada e marcadores no mapa; o *core* classifica os documentos (sem DOM, testado no Node). |
+| `assets/sheets.js` | Painéis de baixo arrastáveis no celular. |
 | `assets/sun.js`, `assets/sun.css`, `assets/sun-math.js` | Simulação do sol (timeline, trajetória, sombra) e cálculo solar. |
 | `assets/prices.js`, `assets/prices.css` | Estimativas de preço: cartão e calculadora na ficha, modo de cor *Preço*, camadas de vendas/anúncios e a aba *Preços*. |
 | `data/market/` | `sold.json`, `listings.json`, `berkeley.json`, `context.json` e `estimates.json` (gerados por `scripts/market/`). |
 | `data/homes.json` | 578 imóveis com coordenadas e ficha; 9 prédios. |
-| `data/geo.json` | Polígonos das fases 1–4 e das parcelas da Fase 1. |
+| `data/geo.json` | Polígonos das fases 1–4 e das quadras da Fase 1. |
 | `data/planning.json`, `data/updates.json` | Status atual do pedido e histórico dos fetches. |
-| `data/project.json` | Textos das fases, cronograma e notas sobre a decisão, com as fontes. |
+| `data/council.json` | Textos explicativos em PT/EN: assuntos, lugares, etapas, história, glossário e nomes dos documentos. |
+| `data/project.json` | Textos das fases e cronograma, com as fontes. |
 | `tiles/` | Tiles WebP (z15–19) das plantas georreferenciadas, mais um índice em `meta.json`. |
 | `assets/sheets/` | Pranchas originais (GFP 1–12, Site Plan 1A/1B, Parcel Plan, Phasing). |
 | `assets/units/` | Fachadas (`elev/`), plantas (`plan/`) e plantas em alta resolução (`plan-hd/`) por tipologia ou prédio. |
-| `scripts/` | `fetch_planning.py`, `build_data.py`, `build_tiles.py`, as fontes em `scripts/source/` e os scripts de preço em `scripts/market/`. |
+| `scripts/` | `fetch_planning.py`, `build_data.py`, `build_tiles.py`, os testes `test_sun.mjs` e `test_council.mjs`, as fontes em `scripts/source/` e os scripts de preço em `scripts/market/`. |
 
 ### Como as plantas foram georreferenciadas
 

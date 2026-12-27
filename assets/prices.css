@@ -156,6 +156,8 @@
 .ly-key-sold { border-radius: 50%; box-sizing: border-box; background: #fff; border: 2px solid #3987e5; }   /* a ring, like the sales on the map */
 .ly-key-listing { transform: rotate(45deg) scale(.9); border: 1.2px solid #0f172a; }
 .toggle-row > span:first-child { display: inline-flex; align-items: center; flex-wrap: wrap; }
+.toggle-row > span:first-child:has(> .ly-key) { flex-wrap: nowrap; }   /* the key stays beside a two-line name */
+.toggle-row .ly-key { flex: none; }
 /* loading / failed state of a map layer: data-state sits on the label span that draws ::after (attr() reads that element) */
 .toggle-row > span[data-state]::after { content: "· " attr(data-state); margin-left: 6px; color: var(--muted); font-size: 11.5px; font-weight: 500; }
 .toggle-row.pr-fail > span[data-state]::after { color: var(--bad); }
@@ -248,5 +250,5 @@
   .pr-f.c6, .pr-f-price { grid-column: span 6; }
 }
 .pr-ps { font-size: 12.5px; }
-.list-table td.num, .list-table th.num { padding-right: 10px; }
+.list-table td.num, .list-table th.num { padding-right: 7px; }
 .seg button:disabled { opacity: .45; cursor: default; }

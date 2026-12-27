@@ -1096,5 +1096,5 @@ function init(api) {
   if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 1200 }); else setTimeout(go, 150);
 }
 
-window.Prices = { init, houseCard, blockCard, unitCell, wire, clear, catOf, colorOf, cats, blockColor, legendNote, tip, value, short, renderTab, onLang };
+window.Prices = { init, houseCard, blockCard, unitCell, wire, clear, catOf, colorOf, cats, blockColor, legendNote, tip, value, short, money: v => gbpS(v), renderTab, onLang };
 })();
