@@ -268,11 +268,21 @@ function setBase(k) {
   store.set('rp-base', k);
 }
 // fit into the part of the map that nothing covers: the filters are above, the sheet or the card below (phone) or the
-// drawer at the right (computer); `bottom` is a panel the caller has open there
-function fitView(bounds, { maxZoom = 18, fly = true, bottom = 0 } = {}) {
-  const H = map.getSize().y, open = $('#detail').classList.contains('open'), sb = $('#sidebar').classList, small = phone(), top = small ? 60 : 70;
-  const sheet = !small ? 0 : open ? window.Sheets?.detailHalf() ?? H * .56 : document.body.classList.contains('cx-story-on') ? 0 : sb.contains('collapsed') ? 104 : H * .46;
-  const o = { paddingTopLeft: [24, top], paddingBottomRight: [small ? 24 : open ? $('#detail').offsetWidth + 36 : 60, Math.min(Math.max(sheet, bottom) + 24, H - top - 90)], maxZoom };
+// drawer at the right (computer); `bottom` is a panel the caller has open there, `pins` are markers that must stay whole,
+// clear of the filters and of the map buttons in the corner
+function fitView(bounds, { maxZoom = 18, fly = true, bottom = 0, pins = [] } = {}) {
+  const size = map.getSize(), H = size.y, open = $('#detail').classList.contains('open'), sb = $('#sidebar').classList, small = phone(), story = document.body.classList.contains('cx-story-on');
+  const top = pins.length && !story ? 96 : small ? 60 : 70, sheet = !small ? 0 : open ? window.Sheets?.detailHalf() ?? H * .56 : story ? 0 : sb.contains('collapsed') ? 104 : H * .46;
+  const drawer = open && !small ? $('#detail').offsetWidth : 0, right = small ? 24 : drawer ? drawer + 36 : 60, low = Math.min(Math.max(sheet, bottom) + 24, H - top - 90);
+  const pad = (x = 0, y = 0) => ({ paddingTopLeft: [24, top + y], paddingBottomRight: [right + x, low], maxZoom });
+  const corner = $('.leaflet-top.leaflet-right', map.getContainer()), w = corner.offsetWidth, h = corner.offsetTop + corner.offsetHeight;
+  const view = p => map._getBoundsCenterZoom(bounds, p);   // where fitBounds would go
+  const covered = p => {
+    const v = view(p), mid = map.project(v.center, v.zoom).subtract(size.divideBy(2));
+    return pins.some(ll => { const q = map.project(ll, v.zoom).subtract(mid); return q.x + 20 > size.x - (drawer && drawer + 24) - w && q.y - 44 < h; });
+  };
+  let o = pad();
+  if (w && covered(o)) { const beside = pad(w), below = pad(0, h + 50 - top); o = view(below).zoom > view(beside).zoom ? below : beside; }   // whichever keeps the map larger
   if (fly && !still()) map.flyToBounds(bounds, { ...o, duration: .8 }); else map.fitBounds(bounds, { ...o, animate: false });
 }
 
@@ -425,6 +435,7 @@ function select(type, id, opts = {}) {
   setHash(type === 'b' && opts.unit ? `h=${opts.unit}` : `${type}=${id}`);
 }
 function openDetail(title, subHTML, bodyHTML) {
+  const inside = $('#d-body').contains(document.activeElement);   // the button that led here is about to go
   $('#d-title').textContent = title;
   $('#d-sub').innerHTML = subHTML;
   $('#d-body').innerHTML = bodyHTML;
@@ -432,6 +443,7 @@ function openDetail(title, subHTML, bodyHTML) {
   $('#detail').classList.add('open');
   $('#map-hint').style.opacity = 0;   // whoever opened a card already knows how
   if (phone()) $('#sidebar').classList.add('collapsed');
+  if (inside) $('#d-close').focus({ preventScroll: true });
   wireFigures();
 }
 function closeDetail() {

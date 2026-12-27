@@ -53,12 +53,14 @@
 .cx-n { min-width: 18px; padding: 0 5px; border-radius: 9px; background: var(--ink); color: var(--panel); font-size: 11px; line-height: 18px; text-align: center; }
 .cx-hero h3 { font-size: 20px; font-weight: 800; letter-spacing: -.02em; line-height: 1.2; }
 .cx-hero > p { margin: 6px 0 14px; line-height: 1.5; color: var(--ink-2); }
-.cx-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+.cx-facts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
 .cx-fact { display: flex; flex-direction: column; min-width: 0; padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); text-align: left; cursor: pointer; }
 .cx-fact:hover { border-color: var(--accent); }
 .cx-fact span { font-size: 11.5px; color: var(--muted); }
 .cx-fact b { margin: 2px 0; font-size: 18px; font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
 .cx-fact small { font-size: 11.5px; line-height: 1.3; color: var(--ink-2); }
+
+#tab-updates > section { scroll-margin-top: 14px; }
 
 /* the path */
 .cx-steps { display: flex; margin: 0; padding: 0; list-style: none; }
@@ -132,11 +134,40 @@
 .cx-src:hover { color: var(--accent); text-decoration: underline; }
 .cx-feed + .btn { margin-top: 14px; }
 
-/* who answered, comments */
-.cx-body > summary { gap: 8px; }
-.cx-body > summary span { margin-left: auto; font-size: 12px; font-weight: 500; color: var(--muted); white-space: nowrap; }
-.cx-body > summary::after { margin-left: 4px; }
-.cx-body > p { margin-top: 0; margin-bottom: 6px; font-size: 13px; line-height: 1.5; color: var(--ink-2); }
+/* what the official bodies say: the mark's colour never stands alone, the position is written beside it */
+.cx-mk { display: inline-grid; place-items: center; width: 16px; height: 16px; flex: none; border-radius: 50%; background: var(--muted); color: var(--panel); }
+.cx-mk.against { background: var(--bad); } .cx-mk.changes { background: var(--warn); } .cx-mk.ok { background: var(--ok); }
+.cx-mk .cx-i, .cx-place .cx-mk .cx-i, .detail .pill .cx-mk .cx-i { width: 10px; height: 10px; stroke-width: 3.2; color: inherit; }
+.cx-st { display: flex; align-items: center; gap: 5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.detail .pill .cx-st { font-weight: inherit; }
+.cx-view { display: block; margin-top: 4px; font-size: 13px; line-height: 1.45; color: var(--ink-2); }
+.cx-stances { margin-bottom: 10px; }
+.cx-stances .chip { display: inline-flex; align-items: center; gap: 6px; }
+.cx-stances small { opacity: .7; font-size: 11.5px; }
+.cx-bods { display: grid; gap: 8px; }
+.cx-bod { display: block; width: 100%; padding: 11px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); color: var(--ink); text-align: left; text-decoration: none; cursor: pointer; }
+.cx-bod:hover { border-color: var(--accent); }
+.cx-bod-h { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-size: 14px; }
+.cx-bod-h time { font-size: 12px; color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.cx-pos { margin: 0 0 8px; font-size: 16px; font-weight: 700; line-height: 1.35; letter-spacing: -.01em; }
+.cx-t { margin-top: 18px; }
+.cx-asks { margin: 0; padding: 0 0 0 18px; font-size: 14px; line-height: 1.5; color: var(--ink-2); }
+.cx-asks li + li { margin-top: 6px; }
+.cx-asks li::marker { color: var(--accent); }
+.cx-asks + .cx-why { margin-top: 14px; }
+.cx-letters { margin: 0 0 10px; padding: 0; list-style: none; }
+.cx-letters li { position: relative; padding: 0 0 12px 18px; font-size: 13.5px; }
+.cx-letters li::before { content: ""; position: absolute; left: 1px; top: 6px; width: 8px; height: 8px; border-radius: 50%; background: var(--line-2); }
+.cx-letters li:first-child::before { background: var(--accent); }
+.cx-letters li:not(:last-child)::after { content: ""; position: absolute; left: 4px; top: 17px; bottom: -3px; width: 2px; background: var(--line); }
+.cx-letters div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; font-weight: 600; }
+.cx-letters p { margin: 3px 0 0; line-height: 1.5; color: var(--ink-2); }
+.cx-said { margin: 0; padding: 0; list-style: none; }
+.cx-said li + li { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--line); }
+.cx-said .cx-link { padding: 0; font-size: 13.5px; }
+.cx-said p { margin: 2px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+
+/* documents, comments */
 .cx-docs { margin: 0; padding: 0; list-style: none; }
 .cx-docs li { display: flex; align-items: baseline; gap: 10px; padding: 8px 0; font-size: 13px; }
 .cx-docs li + li { border-top: 1px solid var(--line); }
@@ -195,14 +226,16 @@ i.cx-aga { background: var(--cx-aga); } i.cx-sup { background: var(--cx-sup); }
 .cx-s-h { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 600; color: var(--muted); }
 .cx-s-n { margin-left: auto; font-variant-numeric: tabular-nums; font-weight: 500; }
 .cx-story h3 { margin: 2px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+.cx-story .cx-places { margin-top: 10px; }
 .cx-story p { margin: 6px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
 .cx-split { display: flex; gap: 2px; height: 10px; margin: 12px 0 7px; }
 .cx-split i:first-child { border-radius: 5px 0 0 5px; } .cx-split i:last-child { border-radius: 0 5px 5px 0; }
 .cx-s-nav { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
-.cx-dots { flex: 1; display: flex; justify-content: center; }
-.cx-dots button { width: 18px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
+.cx-dots { flex: 1; min-width: 0; display: flex; justify-content: center; }
+.cx-dots button { flex: 0 1 auto; min-width: 0; width: 18px; height: 24px; padding: 0; border: 0; background: transparent; cursor: pointer; display: grid; place-items: center; }
 .cx-dots button::before { content: ""; width: 8px; height: 8px; border-radius: 4px; background: var(--line-2); transition: width .2s ease, background .2s ease; }
 .cx-dots button:hover::before { background: var(--muted); }
+.cx-dots button[aria-current] { flex-shrink: 0; width: 18px; }
 .cx-dots button[aria-current]::before { width: 16px; background: var(--accent); }
 body.year-on .cx-pin-w, body.sun-on .cx-pin-w:has(> .sm) { display: none; }
 body.cx-story-on .fwrap, body.cx-story-on .map-hint { display: none; }
@@ -222,9 +255,9 @@ body.cx-story-on .leaflet-bottom.leaflet-left, body.cx-story-on .leaflet-bottom.
   .cx-story { width: calc(100% - 16px); margin: 0 8px 8px; padding: 12px 14px; }
   .cx-story h3 { font-size: 17.5px; }
   .cx-s-nav .btn { padding: 9px 13px; }
-  .cx-dots button { width: 14px; }
+  .cx-dots button:not([aria-current]) { width: 14px; }
   .cx-dots button::before { width: 7px; height: 7px; }
   .cx-g { padding: 2px 0; }
 }
-@media (max-width: 400px) { .cx-s-nav { gap: 6px; } .cx-dots button { width: 12px; } }
+@media (max-width: 400px) { .cx-s-nav { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { .cx-corner, .cx-months i, .cx-pin, .cx-dots button::before { transition: none; } }

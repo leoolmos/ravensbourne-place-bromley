@@ -30,10 +30,12 @@ Hayes Farm / Rookery Estates, Bromley. Pedido de planejamento **26/02199/OUT** n
   - **o que mudou**: por 7 dias, 30 dias, tudo ou um mês, com filtro por assunto (trânsito, natureza, água…) e por
     quem fala (Berkeley, órgãos oficiais, moradores). Cada documento aparece com um nome legível, a data e a
     fonte;
-  - **14 lugares marcados no mapa** (entradas, travessias, faixa de ônibus, bacias, bosque…), com o que muda ali,
-    por que importa e os documentos de cada um;
-  - quem já deu parecer, o gráfico dos comentários do público e um glossário: os termos difíceis ficam
-    sublinhados e abrem a explicação ao clicar.
+  - **15 lugares marcados no mapa** (entradas, travessias, faixa de ônibus, bacias, bosque, pasto dos cavalos…), com o
+    que muda ali, por que importa, o que os órgãos oficiais dizem do lugar e os documentos de cada um;
+  - **o que dizem os órgãos oficiais** (setor de ruas do Council, TfL, Environment Agency, Sport England…): se cada um se
+    opõe, pede mudanças ou não tem objeção, um resumo da carta, o que ela pede e, no mapa, os lugares de que fala;
+  - o gráfico dos comentários do público e um glossário: os termos difíceis ficam sublinhados e abrem a explicação ao
+    clicar.
 - **Arquivos originais recolhidos**: a lista completa do registro, com busca e link, fica fechada no fim da aba
   *Atualizações*; as pranchas em PDF, no fim da aba *Explorar*.
 - **Fases 1–4**, vetorizadas do *Illustrative Phasing Strategy*, com o cronograma indicativo
@@ -67,7 +69,8 @@ Hayes Farm / Rookery Estates, Bromley. Pedido de planejamento **26/02199/OUT** n
 - **Links diretos**: cada aba tem o seu link, que aparece na barra de endereço ao trocar de aba; o botão 🔗 ao lado
   das abas copia o link (no celular, abre o menu de compartilhar).
   - abas: `#t=explore`, `#t=prices`, `#t=phases`, `#t=updates`, `#t=list` (também `#updates`, `#prices` etc.);
-  - casa ou apartamento `#h=R-S12_034`, prédio `#b=blk:E`, fase `#p=2`, lugar com novidade do Council `#u=woods`;
+  - casa ou apartamento `#h=R-S12_034`, prédio `#b=blk:E`, fase `#p=2`, lugar com novidade do Council `#u=woods`,
+    órgão oficial `#u=tfl`;
   - filtros: `?beds=3,4&tenure=private&type=detached&price=2&phase=1a&parcel=r-s10&area=100&wheelchair=1&q=…`.
   Com uma ficha aberta, o link é o da ficha; ao fechá-la, volta a ser o da aba.
 
@@ -108,7 +111,26 @@ original. Para conferir as regras depois de uma atualização:
 node scripts/test_council.mjs          # testes; com --list, mostra como cada documento foi lido
 ```
 
-Os textos dizem o que cada documento é, a partir do título e da data. O conteúdo dos pareceres não é resumido.
+Os textos dizem o que cada documento é, a partir do título e da data. Só as cartas dos órgãos oficiais têm um resumo do
+conteúdo.
+
+### Resumos dos pareceres
+
+As cartas dos órgãos oficiais (categoria *Consultee Comment* do registro) têm um resumo escrito depois de ler a carta
+inteira. Ele fica em `data/council.json`, em `bodies[].letters`, da carta mais nova para a mais antiga:
+
+| Campo | O que é |
+|---|---|
+| `docs` | ids da carta no registro (mais de um, se ela entrou duas vezes) |
+| `date` | data escrita na carta |
+| `stance` | `against` (se opõe), `changes` (pede mudanças), `ok` (sem objeção) ou `private` (sem detalhes) |
+| `pos_*`, `say_*` | a posição numa frase e o resumo |
+| `asks_*`, `note_*` | o que ela pede e uma observação (opcionais) |
+| `at` | o que ela diz de cada lugar do mapa |
+
+Uma carta nova entra sozinha no site como "ainda sem resumo", e `test_council.mjs` lista as que faltam. Numa carta
+`private`, quem escreveu pediu para não publicar o texto: o app diz só que o grupo comentou, sem detalhes e sem link, e
+faz o mesmo com as próximas cartas desse grupo.
 
 ## Atualizar as estimativas de preço
 
@@ -165,7 +187,7 @@ python3 scripts/market/build_estimates.py   # estimativa de cada imóvel + teste
 | `data/homes.json` | 578 imóveis com coordenadas e ficha; 9 prédios. |
 | `data/geo.json` | Polígonos das fases 1–4 e das quadras da Fase 1. |
 | `data/planning.json`, `data/updates.json` | Status atual do pedido e histórico dos fetches. |
-| `data/council.json` | Textos explicativos em PT/EN: assuntos, lugares, etapas, história, glossário e nomes dos documentos. |
+| `data/council.json` | Textos explicativos em PT/EN: assuntos, lugares, etapas, história, resumos dos pareceres, glossário e nomes dos documentos. |
 | `data/project.json` | Textos das fases e cronograma, com as fontes. |
 | `tiles/` | Tiles WebP (z15–19) das plantas georreferenciadas, mais um índice em `meta.json`. |
 | `assets/sheets/` | Pranchas originais (GFP 1–12, Site Plan 1A/1B, Parcel Plan, Phasing). |

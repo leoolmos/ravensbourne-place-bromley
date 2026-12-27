@@ -1,5 +1,5 @@
 /* What the Council is doing with the application, in plain words and on the map: the Atualizações tab, the pins, the
-   card of each place, the guided story and the short card on top of Explorar. The words come from data/council.json,
+   card of each place and of each official body, the guided story and the short card on top of Explorar. The words come from data/council.json,
    the facts from the register (data/planning.json, data/updates.json) through assets/council-core.js.
    app.js owns the map, the drawer and the tabs and passes itself in through init(). */
 (() => {
@@ -24,7 +24,11 @@ const STR = {
     late: d => `escrito em ${d}, entrou no registro só depois`, more: n => `Ver mais ${n}`, more_days: 'Ver dias anteriores', ago: n => (n === 0 ? 'hoje' : n === 1 ? 'ontem' : `há ${n} dias`),
     dl: { consultation_deadline: 'Prazo para comentar', earliest_decision_date: 'Decisão a partir de' }, dl_c: (x, a, b) => `${x}: passou de ${a} para ${b}`,
     met: 'O comitê se reuniu e este pedido não estava na pauta', analyst: d => `Resumo escrito em ${d}`,
-    bodies: 'Quem já deu parecer', bodies_h: 'O Council pergunta a órgãos especializados antes de decidir. O app mostra quem respondeu e quando; o conteúdo está em cada carta.', n_ans: n => `${n} parecer${n === 1 ? '' : 'es'}`,
+    bodies: 'O que dizem os órgãos oficiais', bodies_h: 'O Council ouve especialistas antes de decidir. Eles aconselham; quem decide é o comitê. Clique num nome para ler o resumo e ver no mapa os lugares de que ele fala.',
+    stance: { against: 'Se opõe', changes: 'Pede mudanças', ok: 'Sem objeção', private: 'Sem detalhes' }, b_filter: 'Posição', b_all: 'Todos', b_go: 'Ver o que cada órgão disse', b_sum: n => (n ? `Resumo e ${n} ${n === 1 ? 'lugar' : 'lugares'} no mapa` : 'Resumo do parecer'),
+    f_off: 'Órgãos oficiais', f_off_s: (a, c) => `${a} ${a === 1 ? 'se opõe' : 'se opõem'}, ${c} ${c === 1 ? 'pede' : 'pedem'} mudanças`,
+    b_asks: 'O que pede', b_map: 'Lugares de que fala', b_letters: n => (n === 1 ? 'Carta' : 'Cartas, da mais nova para a mais antiga'), b_read: 'ler a carta', b_next: 'Próximo órgão',
+    b_unread: d => `Chegou outra carta em ${d}, ainda sem resumo.`, b_none: 'Ainda sem resumo.', b_how: 'Resumo escrito a partir da carta, que está em inglês no site do Council.', p_said: 'O que os órgãos dizem deste lugar',
     people: 'O que o público disse', people_t: (n, a, f) => `<b>${n}</b> comentários desde junho: <b>${a}</b> contra e <b>${f}</b> a favor.`, against: 'Contra', support: 'A favor',
     people_o: n => `${n} comentários neutros não entram no gráfico.`, table: 'Ver em tabela', month: 'Mês',
     glossary: 'Palavras difíceis', glossary_h: 'Clique num termo.', files: 'Arquivos originais', files_h: n => `${n} documentos, com o título em inglês do registro`,
@@ -53,7 +57,11 @@ const STR = {
     late: d => `written on ${d}, reached the register later`, more: n => `See ${n} more`, more_days: 'See earlier days', ago: n => (n === 0 ? 'today' : n === 1 ? 'yesterday' : `${n} days ago`),
     dl: { consultation_deadline: 'Comment deadline', earliest_decision_date: 'Earliest decision' }, dl_c: (x, a, b) => `${x}: moved from ${a} to ${b}`,
     met: 'The committee met and this application was not on the agenda', analyst: d => `Summary written on ${d}`,
-    bodies: 'Who has given a view', bodies_h: 'The Council asks specialist bodies before deciding. The app shows who answered and when; the content is in each letter.', n_ans: n => `${n} response${n === 1 ? '' : 's'}`,
+    bodies: 'What the official bodies say', bodies_h: 'The Council hears from specialists before deciding. They advise; the committee decides. Click a name to read the summary and see on the map the places it talks about.',
+    stance: { against: 'Objects', changes: 'Wants changes', ok: 'No objection', private: 'No details' }, b_filter: 'Position', b_all: 'All', b_go: 'See what each body said', b_sum: n => (n ? `Summary and ${n} place${n === 1 ? '' : 's'} on the map` : 'Summary of the letter'),
+    f_off: 'Official bodies', f_off_s: (a, c) => `${a} ${a === 1 ? 'objects' : 'object'}, ${c} ${c === 1 ? 'wants' : 'want'} changes`,
+    b_asks: 'What it asks for', b_map: 'Places it talks about', b_letters: n => (n === 1 ? 'Letter' : 'Letters, newest first'), b_read: 'read the letter', b_next: 'Next body',
+    b_unread: d => `Another letter came in on ${d}; it has no summary yet.`, b_none: 'No summary yet.', b_how: 'Summary written from the letter, which is on the Council site.', p_said: 'What the official bodies say about this place',
     people: 'What the public said', people_t: (n, a, f) => `<b>${n}</b> comments since June: <b>${a}</b> against and <b>${f}</b> in favour.`, against: 'Against', support: 'In favour',
     people_o: n => `${n} neutral comments are not in the chart.`, table: 'See as a table', month: 'Month',
     glossary: 'Hard words', glossary_h: 'Click a term.', files: 'Original files', files_h: n => `${n} documents, with the register’s own titles`,
@@ -83,18 +91,26 @@ const P = {
   cal: 'M4.5 5.5h15v15h-15zM4.5 10h15M8.5 3v4M15.5 3v4',
   people: 'M9 11.5a3.7 3.7 0 100-7.4 3.7 3.7 0 000 7.4zM2.5 20c.4-3.5 3-5.3 6.5-5.3s6.1 1.8 6.5 5.3M15.8 4.5a3.6 3.6 0 010 6.7M18.2 14.9c1.9.7 3.1 2.4 3.3 5.1',
   pin: 'M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21zM12 12a2.5 2.5 0 100-5 2.5 2.5 0 000 5z',
+  horse: 'M8.6 20.5H5.8v-2.6A10 10 0 013.5 11a8.5 8.5 0 0117 0 10 10 0 01-2.3 6.9v2.6h-2.8c1.2-2.8 1.9-5.9 1.9-9.1a5.3 5.3 0 00-10.6 0c0 3.2.7 6.3 1.9 9.1z',
+  edit: 'M4.5 19.5h4L19 9l-4-4L4.5 15.5z', lock: 'M6 11h12v9H6zM8.8 11V7.8a3.2 3.2 0 016.4 0V11',
   check: 'M5 12.5l4.5 4.5L19 7.5', prev: 'M15 5l-7 7 7 7', next: 'M9 5l7 7-7 7', close: 'M6 6l12 12M18 6L6 18', play: 'M8 5l11 7-11 7z', pause: 'M8 5v14M16 5v14',
 };
 const icon = (k, cls = '') => `<svg class="cx-i ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[k] || P.file}"/></svg>`;
 
-let A, C, core, items = [], today = '', pins, rings, placeAt = null, stepAt = null, tabName = 'explore', lastPeriod = '';
-const N = { period: '30', theme: '', voice: '', days: 8, open: new Set(), cat: '', q: '', files: 25 };   // what the tab is showing
+let A, C, core, items = [], today = '', pins, rings, placeAt = null, bodyAt = null, stepAt = null, tabName = 'explore', lastPeriod = '';
+const N = { period: '30', theme: '', voice: '', stance: '', days: 8, open: new Set(), cat: '', q: '', files: 25 };   // what the tab is showing
 const $ = (q, el = document) => el.querySelector(q), $$ = (q, el = document) => [...el.querySelectorAll(q)];
 const s = (k, ...a) => { const v = STR[A.lang()][k]; return typeof v === 'function' ? v(...a) : v; };
 const tx = (o, k) => o[k ? `${k}_${A.lang()}` : A.lang()] || '';
 const e = x => A.esc(x);
 const still = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
-const placeOf = id => core.places.find(p => p.id === id), themeBy = id => core.themes.find(t => t.id === id);
+const placeOf = id => core.places.find(p => p.id === id), bodyOf = id => core.bodies.find(b => b.id === id), themeBy = id => core.themes.find(t => t.id === id);
+// the position of an official body: a coloured mark, always with its name beside it
+const MARK = { against: 'close', changes: 'edit', ok: 'check', private: 'lock' };
+const mark = k => `<i class="cx-mk ${k}" aria-hidden="true">${icon(MARK[k])}</i>`;
+const stance = k => `<b class="cx-st">${mark(k)}${s('stance')[k]}</b>`;
+const answers = () => core.responses(items);
+const bodyBtn = (b, l, label) => `<button type="button" class="cx-place" data-cx="body:${b.id}" aria-label="${e(label ? `${label}: ${tx(b)}` : `${tx(b)}: ${s('stance')[l.stance]}`)}">${mark(l.stance)}${e(label || tx(b))}</button>`;
 const inP = d => core.inPeriod(d.when, N.period, today);
 const day = (d, o = { day: 'numeric', month: 'short' }) => A.fmtDate(d, o).replace(/\./g, '');
 const lower = x => (/^(Green|Grey|[A-Z]{2})/.test(x) ? x : x[0].toLowerCase() + x.slice(1));
@@ -104,7 +120,7 @@ const agendaIs = m => (m.mentions_application ? 'in' : m.agenda_published ? 'out
 let terms = [], termRx = null;
 function initTerms() {
   terms = [];
-  C.glossary.forEach((g, i) => g.term.replace(/\s*\(([A-Z]{2,4})\)/, ' / $1').split(' / ').forEach(x => terms.push([x.trim(), i])));
+  C.glossary.forEach((g, i) => [...g.term.replace(/\s*\(([A-Z]{2,4})\)/, ' / $1').split(' / '), ...(g.aka || [])].forEach(x => terms.push([x.trim(), i])));
   const names = terms.map(x => x[0]).sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
   termRx = new RegExp(`(^|[^\\p{L}\\p{N}-])(${names.join('|')})(?![\\p{L}\\p{N}-])`, 'giu');
 }
@@ -155,6 +171,7 @@ function renderNow() {   // the short card on top of Explorar
 
 function heroHTML() {
   const pl = A.D.planning, a = pl.application, n = now(), m = core.nextMeeting(pl, today), c = core.comments(pl, A.D.updates, 'all', today), w = weekDocs().length;
+  const off = answers(), n_ = k => off.filter(r => r.letter?.stance === k).length;
   const fact = (to, k, big, sub) => `<button type="button" class="cx-fact" data-cx="${to}"><span>${k}</span><b>${big}</b><small>${sub}</small></button>`;
   const row = (k, v) => (v ? `<tr><td>${k}</td><td>${v}</td></tr>` : '');
   return `<section class="cx-hero">
@@ -163,6 +180,7 @@ function heroHTML() {
       <div class="cx-facts">
         ${fact('jump:committee', s('f_next'), m ? day(m.date) : s('f_none'), m ? agenda(m) : '')}
         ${fact('jump:people', s('f_say'), A.nf(c.total), s('f_say_s', Math.round(c.against / c.total * 100)))}
+        ${fact('jump:bodies', s('f_off'), A.nf(off.length), s('f_off_s', n_('against'), n_('changes')))}
         ${fact('jump:week', s('f_new'), A.nf(w), s('f_new_s', w))}
       </div>
       <button type="button" class="btn primary cx-wide" data-cx="story">${icon('play')}${s('story')}</button>
@@ -181,7 +199,8 @@ function journeyHTML() {
   const ms = (pl.committee?.meetings || []).filter(m => m.date >= today);
   const extra = x.id === 'committee' && ms.length
     ? `<h6>${s('meetings')}</h6><ul class="cx-meet">${ms.map(m => `<li><a href="${e(m.url)}" target="_blank" rel="noopener">${day(m.date, { day: 'numeric', month: 'long', year: 'numeric' })} ↗</a><span>${agenda(m)}</span></li>`).join('')}</ul>`
-    : x.id === 'consultation' && a.open_for_comments ? `<a class="cx-ext" href="${e(a.url)}" target="_blank" rel="noopener">${s('comment_btn')} ↗</a>` : '';
+    : x.id === 'consultation' && a.open_for_comments ? `<a class="cx-ext" href="${e(a.url)}" target="_blank" rel="noopener">${s('comment_btn')} ↗</a>`
+    : x.id === 'assessment' ? `<button type="button" class="cx-link" data-cx="jump:bodies">${s('b_go')}</button>` : '';
   return `<h4 class="sec-title">${s('journey')}</h4>
     <ol class="cx-steps">${n.steps.map((y, i) => `<li class="${y.state}"><button type="button" data-cx="step:${i}" aria-pressed="${i === at}" aria-label="${e(`${i + 1}. ${tx(C.steps[i])}, ${s('st')[y.state]}`)}" title="${e(tx(C.steps[i]))}">${y.state === 'done' ? icon('check') : i + 1}</button></li>`).join('')}</ol>
     <div class="cx-step"><h5>${e(tx(st))}</h5><span class="cx-when">${s('st')[x.state]}${x.date ? ` · ${A.fmtDate(x.date)}` : ''}</span><p>${gloss(tx(st, 'what'))}</p>${extra}</div>`;
@@ -231,8 +250,9 @@ function digest(shown) {
 const placeBtn = p => `<button type="button" class="cx-place" data-cx="place:${p.id}">${icon('pin')}${e(tx(p))}</button>`;
 function themeHTML(t, shown) {
   const ps = core.places.filter(p => p.theme === t.id && shown.some(x => x.places.includes(p.id)));
+  const said = answers().filter(r => r.letter && r.letter.stance !== 'private' && r.docs[0].theme === t.id).map(r => bodyBtn(r.body, r.letter));
   return `<div class="cx-why"><div class="cx-why-h">${icon(t.icon)}<b>${e(tx(t))}</b><button type="button" class="cx-link" data-cx="theme:">${s('theme_x')}</button></div>
-    <p>${gloss(tx(t, 'why'))}</p>${ps.length ? `<div class="cx-places">${ps.map(placeBtn).join('')}</div>` : ''}</div>`;
+    <p>${gloss(tx(t, 'why'))}</p>${ps.length || said.length ? `<div class="cx-places">${ps.map(placeBtn).join('')}${said.join('')}</div>` : ''}</div>`;
 }
 function feedHTML(shown) {
   const days = new Map(), at = d => days.get(d) || days.set(d, { docs: [], ev: [] }).get(d);
@@ -248,12 +268,19 @@ function feedHTML(shown) {
       ${full ? '' : `<button type="button" class="cx-link" data-cx="more:${d}">${s('more', rows.length - 6)}</button>`}</div>`;
   }).join('')}</div>${list.length > N.days ? `<button type="button" class="btn cx-wide" data-cx="days">${s('more_days')}</button>` : ''}`;
 }
-const srcLink = (x, label) => `<a class="cx-src" href="${e(x.url)}" target="_blank" rel="noopener" title="${e(`${s('original')}: ${x.original}`)}">${label} ↗</a>`;
+const srcLink = (x, label) => (x.private ? '' : `<a class="cx-src" href="${e(x.url)}" target="_blank" rel="noopener" title="${e(`${s('original')}: ${x.original}`)}">${label} ↗</a>`);
+function srcLinks(g) {
+  const open = g.filter(x => !x.private);
+  return open.length > 1 ? `${s('srcs')} ${open.map((x, i) => srcLink(x, i + 1)).join(' ')}` : open.map(x => srcLink(x, s('src'))).join('');
+}
+const viewHTML = l => `<span class="cx-view">${stance(l.stance)}${e(tx(l, 'pos'))}</span>`;
 function rowHTML(g) {
-  const x = g[0], ps = x.places.map(placeOf).filter(Boolean), v = C.voices.find(y => y.id === x.voice);
-  return `<li>${icon(themeBy(x.theme).icon)}<div><span class="cx-name">${e(tx(x.name))}</span>
-    <span class="cx-meta">${e(tx(v))}${x.late ? ` · ${s('late', A.fmtDate(x.written))}` : ''} · ${g.length === 1 ? srcLink(x, s('src')) : `${s('srcs')} ${g.map((y, i) => srcLink(y, i + 1)).join(' ')}`}</span>
-    ${ps.length ? `<span class="cx-places">${ps.slice(0, 3).map(placeBtn).join('')}</span>` : ''}</div></li>`;
+  const x = g[0], v = C.voices.find(y => y.id === x.voice), l = g.find(y => y.letter)?.letter, src = srcLinks(g);
+  const b = l && l.stance !== 'private' ? bodyOf(x.body) : null;   // a letter: one button for the summary, which marks its places; anything else: the places
+  const go = b ? [bodyBtn(b, l, s('b_sum', Object.keys(b.letters[0].at || {}).length))] : x.places.map(placeOf).filter(Boolean).slice(0, 3).map(placeBtn);
+  return `<li>${icon(themeBy(x.theme).icon)}<div><span class="cx-name">${e(tx(x.name))}</span>${l ? viewHTML(l) : x.voice === 'official' ? `<span class="cx-view">${s('b_none')}</span>` : ''}
+    <span class="cx-meta">${e(tx(v))}${x.late ? ` · ${s('late', A.fmtDate(x.written))}` : ''}${src ? ` · ${src}` : ''}</span>
+    ${go.length ? `<span class="cx-places">${go.join('')}</span>` : ''}</div></li>`;
 }
 function events() {   // things that are not documents: moved deadlines and committee meetings that left this application out
   const out = [];
@@ -269,12 +296,18 @@ function noteHTML() {
 
 /* ---------------- who answered, what people said ---------------- */
 function bodiesHTML() {
-  const list = core.responses(items);
+  const all = answers(), n = k => all.filter(r => r.letter?.stance === k).length;
+  const chips = [['', all.length], ...['against', 'changes', 'ok'].map(k => [k, n(k)])]
+    .map(([k, c]) => `<button type="button" class="chip${N.stance === k ? ' active' : ''}" data-cx="stance:${k}" aria-pressed="${N.stance === k}"${c || N.stance === k ? '' : ' disabled'}>${k ? mark(k) + s('stance')[k] : s('b_all')} <small>${c}</small></button>`).join('');
   return `<h4 class="sec-title">${s('bodies')}</h4><p class="cx-p">${s('bodies_h')}</p>
-    ${list.map(({ body, docs }) => { const last = docs.reduce((m, x) => (x.written > m ? x.written : m), '');
-      return `<details class="cx-fold cx-body"><summary><b>${e(tx(body))}</b><span>${docs.length > 1 ? `${s('n_ans', docs.length)} · ` : ''}${day(last, { day: 'numeric', month: 'short', year: 'numeric' })}</span></summary>
-        ${tx(body, 'what') ? `<p>${gloss(tx(body, 'what'))}</p>` : ''}<ul class="cx-docs">${docs.map(x => docRow(x)).join('')}</ul></details>`; }).join('')}`;
+    <div class="chips cx-stances" role="group" aria-label="${s('b_filter')}">${chips}</div>
+    <div class="cx-bods">${listed().map(r => {
+      const inner = `<span class="cx-bod-h"><b>${e(tx(r.body))}${r.body.id ? '' : ' ↗'}</b><time>${day(r.letter?.date || r.written, { day: 'numeric', month: 'short', year: 'numeric' })}</time></span>
+        ${r.letter ? viewHTML(r.letter) : ''}${r.unread.length ? `<span class="cx-view">${r.letter ? s('b_unread', A.fmtDate(r.written)) : s('b_none')}</span>` : ''}`;
+      return r.body.id ? `<button type="button" class="cx-bod" data-cx="body:${r.id}">${inner}</button>` : `<a class="cx-bod" href="${e(r.docs[0].url)}" target="_blank" rel="noopener">${inner}</a>`;   // a body the app does not know yet
+    }).join('')}</div>`;
 }
+const listed = () => answers().filter(r => !N.stance || r.letter?.stance === N.stance);
 const docRow = x => `<li><span>${e(tx(x.name))}${x.late ? ` <small>${s('late', A.fmtDate(x.written))}</small>` : ''}</span><time>${A.fmtDate(x.when)}</time>${srcLink(x, s('src'))}</li>`;
 
 function peopleHTML() {
@@ -327,7 +360,7 @@ function filesHTML() {
 function renderFiles() {
   const q = N.q.trim().toLowerCase(), list = A.D.planning.documents.filter(d => (!N.cat || d.category === N.cat) && (!q || d.title.toLowerCase().includes(q)));
   $('#doc-count').textContent = s('f_n', A.nf(Math.min(N.files, list.length)), A.nf(list.length));
-  $('#doc-list').innerHTML = list.slice(0, N.files).map(d => `<li><span class="ext">${e((d.ext || '').toUpperCase())}</span><a href="${e(d.url)}" target="_blank" rel="noopener">${e(d.title)}</a><span class="date">${A.fmtDate(d.published)}</span></li>`).join('');
+  $('#doc-list').innerHTML = list.slice(0, N.files).map(d => `<li><span class="ext">${e((d.ext || '').toUpperCase())}</span>${core.isPrivate(d) ? `<span>${e(d.title)}</span>` : `<a href="${e(d.url)}" target="_blank" rel="noopener">${e(d.title)}</a>`}<span class="date">${A.fmtDate(d.published)}</span></li>`).join('');
   const b = $('[data-cx="files"]'), left = list.length - N.files;
   b.classList.toggle('hidden', left <= 0); b.textContent = s('more', Math.min(50, left));
 }
@@ -356,24 +389,27 @@ function badge() {
 }
 
 /* ---------------- pins ---------------- */
-const big = () => tabName === 'updates' || T.on;
+const guided = () => T.on || !!bodyAt?.places.length;   // the pins are the ones the story or a letter talks about
+const big = () => tabName === 'updates' || guided();
 function pinDocs(p) {
   const docs = items.filter(x => x.places.includes(p.id));
-  return tabName === 'updates' && !T.on ? docs.filter(x => inP(x) && (!N.voice || x.voice === N.voice)) : docs;
+  return tabName === 'updates' && !guided() ? docs.filter(x => inP(x) && (!N.voice || x.voice === N.voice)) : docs;
 }
 function shownPlaces() {
+  if (bodyAt?.places.length) return bodyAt.places;
   if (T.on) return (T.steps[T.i].places || []).map(placeOf);
   return core.places.filter(p => tabName !== 'updates' || !N.theme || p.theme === N.theme);
 }
 function buildPins() {
   pins.clearLayers();
-  const L_ = big(), fresh = CouncilCore.addDays(today, -7);
-  shownPlaces().forEach(p => {
-    const docs = pinDocs(p), sel = placeAt === p.id, isNew = !T.on && docs.some(x => x.when > fresh), w = L_ || sel ? 36 : 26;
+  const L_ = big(), G = guided(), fresh = CouncilCore.addDays(today, -7), list = shownPlaces(), lons = list.flatMap(ptsOf).map(ll => ll[1]);
+  const names = G && !A.phone() && (!bodyAt || innerWidth >= 1180);   // beside an open card a laptop has no room for them
+  const toLeft = p => p.lon > (Math.min(...lons) + Math.max(...lons)) / 2;   // they point inwards, so that the edge of the map cuts none
+  list.forEach(p => {
+    const docs = pinDocs(p), sel = placeAt === p.id, isNew = !G && docs.some(x => x.when > fresh), w = L_ || sel ? 36 : 26;
     const m = L.marker([p.lat, p.lon], { zIndexOffset: sel ? 3000 : docs.length ? 2000 : 1500, riseOnHover: true, icon: L.divIcon({ className: 'cx-pin-w', iconSize: [w, w], iconAnchor: [w / 2, w + 6],
-      html: `<div class="cx-pin${L_ || sel ? '' : ' sm'}${sel ? ' sel' : ''}${docs.length ? '' : ' mute'}${isNew ? ' new' : ''}">${icon(p.icon)}${L_ && !T.on && docs.length > 1 ? `<b>${docs.length}</b>` : ''}</div>` }) });
-    const label = T.on && !A.phone();
-    m.bindTooltip(label ? e(tx(p)) : `<b>${e(tx(p))}</b><br>${s('docs', docs.length)}${isNew ? ` · ${s('week')}` : ''}`, label ? { permanent: true, direction: p.lon < .0195 ? 'left' : 'right', offset: [p.lon < .0195 ? -16 : 16, -w / 2 - 6], className: 'cx-label' } : { direction: 'top', offset: [0, -w - 6], className: 'home-tip' });
+      html: `<div class="cx-pin${L_ || sel ? '' : ' sm'}${sel ? ' sel' : ''}${docs.length ? '' : ' mute'}${isNew ? ' new' : ''}">${icon(p.icon)}${L_ && !G && docs.length > 1 ? `<b>${docs.length}</b>` : ''}</div>` }) });
+    m.bindTooltip(names ? e(tx(p, 'tag')) : `<b>${e(tx(p))}</b><br>${s('docs', docs.length)}${isNew ? ` · ${s('week')}` : ''}`, names ? { permanent: true, direction: toLeft(p) ? 'left' : 'right', offset: [toLeft(p) ? -16 : 16, -w / 2 - 6], className: 'cx-label' } : { direction: 'top', offset: [0, -w - 6], className: 'home-tip' });
     m.on('click', ev => { L.DomEvent.stopPropagation(ev); A.select('u', p.id, { fly: true }); });
     m.addTo(pins);
     m.getElement()?.setAttribute('aria-label', s('pin', tx(p), docs.length));
@@ -382,13 +418,21 @@ function buildPins() {
 const ptsOf = p => [[p.lat, p.lon], ...(p.also || [])];
 function fitPlaces(list, o = {}) {   // a place far from the site is left out of a group view, or the rest would shrink to nothing
   if (list.length > 1) list = list.filter(p => !p.far);
-  if (list.length) A.fitView(L.latLngBounds(list.flatMap(ptsOf)), { maxZoom: list.length === 1 ? 17 : 17.5, ...o });
+  if (list.length) A.fitView(L.latLngBounds(list.flatMap(ptsOf)), { maxZoom: list.length === 1 ? 17 : 17.5, pins: list.map(p => [p.lat, p.lon]), ...o });
 }
 
+const drawRings = p => (p.also || []).forEach(ll => L.circleMarker(ll, { radius: 11, color: '#0f172a', weight: 2.5, fill: false, dashArray: '4 4', interactive: false }).addTo(rings));   // its other spots
+
 /* ---------------- the card of a place (app.js: select('u', id)) ---------------- */
-function show(id, { fly } = {}) {
-  const p = placeOf(id); if (!p) return false;
-  placeAt = id;
+function show(id, o = {}) {
+  const p = placeOf(id); if (!p && !bodyOf(id)) return false;
+  if (T.playing) { playStory(false); drawStory(); }   // someone stopped to read
+  placeAt = p ? id : null; bodyAt = null; rings.clearLayers();
+  if (!A.map.hasLayer(pins)) $('#ly-council').click();   // the card of a hidden pin turns the layer back on
+  return p ? showPlace(p, o) : showBody(id, o);
+}
+function showPlace(p, { fly }) {
+  const id = p.id, said = answers().filter(r => r.letter?.at?.[id]);
   const t = themeBy(p.theme), docs = items.filter(x => x.places.includes(id)), groups = new Map();
   docs.forEach(x => { const k = x.name.pt + x.when; (groups.get(k) || groups.set(k, []).get(k)).push(x); });
   const list = shownPlaces().includes(p) ? shownPlaces() : core.places, next = list[(list.indexOf(p) + 1) % list.length];
@@ -396,19 +440,38 @@ function show(id, { fly } = {}) {
     <p class="cx-lead">${gloss(tx(p, 'what'))}</p>
     <div class="cx-why"><div class="cx-why-h"><b>${s('why')}</b></div><p>${gloss(tx(p, 'why'))}</p></div>
     ${id === 'wheelchair' ? `<button type="button" class="btn cx-wide" data-cx="wheel">${s('p_wheel')}</button>` : id === 'block-f' ? `<button type="button" class="btn cx-wide" data-cx="block:blk:F">${s('p_block')}</button>` : ''}
-    <h4 class="sec-title" style="margin-top:18px">${s('p_docs')}</h4>
+    ${said.length ? `<h4 class="sec-title cx-t">${s('p_said')}</h4><ul class="cx-said">${said.map(r => `<li><button type="button" class="cx-link" data-cx="body:${r.id}">${e(tx(r.body))}</button><p>${gloss(tx(r.letter.at[id]))}</p></li>`).join('')}</ul>` : ''}
+    <h4 class="sec-title cx-t">${s('p_docs')}</h4>
     <ul class="cx-docs">${[...groups.values()].map(g => (g.length === 1 ? docRow(g[0]) : `<li><span>${e(tx(g[0].name))}</span><time>${A.fmtDate(g[0].when)}</time><span class="cx-srcs">${g.map((x, i) => srcLink(x, i + 1)).join(' ')}</span></li>`)).join('')}</ul>
     <div class="btn-row">${next && next !== p ? `<button type="button" class="btn" data-cx="place:${next.id}">${s('p_next')}: ${e(tx(next))}</button>` : ''}<button type="button" class="btn" data-copy>${s('copy')}</button></div>`);
-  rings.clearLayers();
-  (p.also || []).forEach(ll => L.circleMarker(ll, { radius: 11, color: '#0f172a', weight: 2.5, fill: false, dashArray: '4 4', interactive: false }).addTo(rings));
-  if (!A.map.hasLayer(pins)) $('#ly-council').click();   // the card of a hidden pin turns the layer back on
+  drawRings(p);
   buildPins();
   if (fly) fitPlaces([p], { maxZoom: p.precision === 'area' ? 15.5 : p.precision === 'approx' ? 16 : 17 });
   return true;
 }
+// the card of an official body: what it thinks, what it asks for, and only its places on the map
+function showBody(id, { fly }) {
+  const r = answers().find(x => x.id === id); if (!r) return false;
+  const l = r.letter, list = (listed().some(x => x.id === id) ? listed() : answers()).filter(x => x.body.id), next = list[(list.findIndex(x => x.id === id) + 1) % list.length];
+  const letters = [...new Set(r.docs.map(d => d.letter).filter(Boolean))], open = l && l.stance !== 'private';
+  bodyAt = { id, places: Object.keys(l?.at || {}).map(placeOf).filter(Boolean) };
+  const read = x => r.docs.filter(d => d.letter === x).slice(0, 1).map(d => srcLink(d, s('b_read'))).join('');
+  A.openDetail(tx(r.body), l ? `<span class="pill ghost">${stance(l.stance)}</span><span class="pill ghost">${day(l.date, { day: 'numeric', month: 'short', year: 'numeric' })}</span>` : '', `
+    <p class="cx-p">${gloss(tx(r.body, 'what'))}</p>
+    ${l ? `<p class="cx-pos">${gloss(tx(l, 'pos'))}</p>${l.say_pt ? `<p class="cx-lead">${gloss(tx(l, 'say'))}</p>` : ''}` : ''}
+    ${r.unread.length ? `<ul class="cx-docs">${r.unread.map(docRow).join('')}</ul><p class="cx-p">${l ? s('b_unread', A.fmtDate(r.written)) : s('b_none')}</p>` : ''}
+    ${l?.asks_pt ? `<h4 class="sec-title cx-t">${s('b_asks')}</h4><ul class="cx-asks">${tx(l, 'asks').map(x => `<li>${gloss(x)}</li>`).join('')}</ul>` : ''}
+    ${l?.note_pt ? `<div class="cx-why"><p>${gloss(tx(l, 'note'))}</p></div>` : ''}
+    ${bodyAt.places.length ? `<h4 class="sec-title cx-t">${s('b_map')}</h4><div class="cx-places">${bodyAt.places.map(placeBtn).join('')}</div>` : ''}
+    ${open ? `<h4 class="sec-title cx-t">${s('b_letters', letters.length)}</h4><ol class="cx-letters">${letters.map(x => `<li><div><time>${day(x.date, { day: 'numeric', month: 'long', year: 'numeric' })}</time>${read(x)}</div>${letters.length > 1 ? `<p>${stance(x.stance)}${x === l ? '' : gloss(`${tx(x, 'pos')} ${tx(x, 'say')}`)}</p>` : ''}</li>`).join('')}</ol><p class="cx-p muted">${s('b_how')}</p>` : ''}
+    <div class="btn-row">${next && next.id !== id ? `<button type="button" class="btn" data-cx="body:${next.id}">${s('b_next')}: ${e(tx(next.body))}</button>` : ''}<button type="button" class="btn" data-copy>${s('copy')}</button></div>`);
+  bodyAt.places.forEach(drawRings); buildPins();
+  if (fly && bodyAt.places.length) fitPlaces(bodyAt.places, { maxZoom: 17, bottom: T.on && !A.phone() ? storyHeight() + 24 : 0 });
+  return true;
+}
 function hide() {
-  if (placeAt === null) return;
-  placeAt = null; rings.clearLayers(); buildPins();
+  if (placeAt === null && !bodyAt) return;
+  placeAt = bodyAt = null; rings.clearLayers(); buildPins();
   if (T.on && !T.moving) stepView();   // a card opened from the story closes back to the step it came from
 }
 
@@ -451,6 +514,7 @@ function storyHTML() {
   return `<div class="cx-s-h"><span>${when}</span><span class="cx-s-n">${T.i + 1}/${n}</span><button type="button" class="icon-btn" data-cx="s:close" aria-label="${s('s_close')}">${icon('close')}</button></div>
     <div aria-live="polite"><h3>${e(x.title || tx(x))}</h3><p>${gloss(x.text || tx(x, 'text'))}</p></div>
     ${c ? `<div class="cx-split" aria-hidden="true"><i class="cx-aga" style="flex:${c.against}"></i><i class="cx-sup" style="flex:${c.support}"></i></div><div class="cx-legend"><span><i class="cx-aga"></i>${A.nf(c.against)} ${s('against').toLowerCase()}</span><span><i class="cx-sup"></i>${A.nf(c.support)} ${s('support').toLowerCase()}</span></div>` : ''}
+    ${x.letters ? `<div class="cx-places">${x.letters.map(id => { const l = core.letters.get(id); return bodyBtn(core.bodies.find(b => b.letters?.includes(l)), l); }).join('')}</div>` : ''}
     <div class="cx-s-nav"><button type="button" class="icon-btn" data-cx="s:play" aria-label="${s(T.playing ? 's_pause' : 's_play')}" title="${s(T.playing ? 's_pause' : 's_play')}">${icon(T.playing ? 'pause' : 'play')}</button>
       <div class="cx-dots">${T.steps.map((y, i) => `<button type="button" data-cx="s:${i}" aria-label="${i + 1}. ${e(y.title || tx(y))}"${i === T.i ? ' aria-current="step"' : ''}></button>`).join('')}</div>
       <button type="button" class="btn" data-cx="s:prev"${T.i ? '' : ' disabled'}>${s('s_prev')}</button><button type="button" class="btn primary" data-cx="s:next">${s(T.i < n - 1 ? 's_next' : 's_end')}</button></div>`;
@@ -492,6 +556,7 @@ const act = {
   jump(k) {
     if (k === 'committee') { stepAt = C.steps.findIndex(x => x.id === 'committee'); redraw('#cx-journey', journeyHTML()); jump($('#cx-journey')); }
     else if (k === 'people') jump($('#cx-people'));
+    else if (k === 'bodies') { if (N.stance) act.stance(''); jump($('#cx-bodies')); }
     else { N.period = '7'; N.theme = N.voice = ''; news(); jump($('#cx-news')); }
   },
   step(i) { stepAt = +i; redraw('#cx-journey', journeyHTML()); },
@@ -501,7 +566,9 @@ const act = {
     N.theme = N.theme === k ? '' : k; N.days = 8; news();
     if (N.theme && !$('#sidebar').classList.contains('expanded')) fitPlaces(shownPlaces().filter(p => pinDocs(p).length));
   },
+  stance(k) { N.stance = k; redraw('#cx-bodies', bodiesHTML()); },
   place(id) { A.select('u', id, { fly: true }); },
+  body(id) { A.select('u', id, { fly: true }); },
   term(i, btn) { showTerm(+i, btn); },
   more(d) { N.open.add(d); redraw('#cx-news', newsHTML()); },
   days() { N.days += 15; redraw('#cx-news', newsHTML()); },
@@ -544,7 +611,7 @@ function onTab(name) {
 function onLang() { hideTerm(); render(); buildPins(); if (T.on) { T.steps = storySteps(); drawStory(); } }
 
 window.Council = {
-  init, onTab, onLang, show, hide, openStory, closeStory, has: id => !!placeOf(id), storyOn: () => T.on,
+  init, onTab, onLang, show, hide, openStory, closeStory, has: id => !!placeOf(id) || !!bodyOf(id), storyOn: () => T.on,
   layer: on => { if (on) { pins.addTo(A.map); rings.addTo(A.map); } else { A.map.removeLayer(pins); A.map.removeLayer(rings); } },
 };
 })();

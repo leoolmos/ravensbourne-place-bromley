@@ -1,5 +1,6 @@
 /* Turns the Council register (data/planning.json, data/updates.json) into something readable, with the rules in
-   data/council.json: theme, who is speaking, places on the map and a plain name for every document.
+   data/council.json: theme, who is speaking, places on the map, a plain name for every document and, for the letters of
+   the official bodies, the summary written after reading them.
    No DOM and no map here. UMD: window.CouncilCore in browsers, module.exports in Node (scripts/test_council.mjs). */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -20,6 +21,10 @@ function create(content) {
   const titles = content.titles.map(([m, pt, en]) => ({ rx: rx(m), pt, en }));
   const bodies = content.bodies.map(b => ({ ...b, rx: rx(b.match) }));
   const voiceOf = new Map(content.voices.flatMap(v => v.categories.map(c => [c, v.id])));
+  const letters = new Map(bodies.flatMap(b => (b.letters || []).flatMap(l => l.docs.map(id => [id, l]))));   // by document id
+  const bodyFor = d => (voiceOf.get(d.category) === 'official' && bodies.find(b => b.rx.test(d.title))) || null;
+  // the sender asked not to be published: no details and no link, and the same for a newer letter nobody has read yet
+  const isPrivate = d => (letters.get(d.id) || bodyFor(d)?.letters?.[0])?.stance === 'private';
 
   // readable name: the first rule that matches, with its groups filled in and the revision number kept
   function plain(title) {
@@ -45,10 +50,12 @@ function create(content) {
     }
     return planning.documents.map(d => {
       const s = seen.get(d.id), found = s && daysBetween(d.published, s) > LATE_DAYS;
-      const when = found ? s : d.published, written = d.date || d.published;
+      const letter = letters.get(d.id) || null, voice = voiceOf.get(d.category) || 'developer';
+      const when = found ? s : d.published, written = letter?.date || d.date || d.published;   // the register dates some letters weeks late
       return {
         id: d.id, url: d.url, ext: d.ext, original: d.title, category: d.category, name: plain(d.title),
-        theme: themeOf(d.title), voice: voiceOf.get(d.category) || 'developer', places: placesOf(d.title),
+        theme: themeOf(d.title), voice, places: [...new Set([...placesOf(d.title), ...Object.keys(letter?.at || {})])],
+        letter, body: bodyFor(d)?.id || null, private: isPrivate(d),
         when, written, late: daysBetween(written, when) > LATE_DAYS,
       };
     }).sort((a, b) => b.when.localeCompare(a.when) || b.written.localeCompare(a.written) || a.original.localeCompare(b.original));
@@ -86,16 +93,21 @@ function create(content) {
   }
   const nextMeeting = (planning, today) => (planning.committee?.meetings || []).filter(m => m.date >= today).sort((x, y) => x.date.localeCompare(y.date))[0] || null;
 
-  /* Official bodies that have answered, most recent first. */
+  /* Official bodies that have answered, most recent first. `letter` is the newest one with a summary and gives the
+     position; `unread` are the documents that came after it and nobody has summarised yet. */
   function responses(items) {
-    const out = bodies.map(b => ({ body: b, docs: items.filter(x => x.voice === 'official' && b.rx.test(x.original)) })).filter(x => x.docs.length);
-    const known = new Set(out.flatMap(x => x.docs.map(d => d.id)));
-    for (const d of items) if (d.voice === 'official' && !known.has(d.id)) out.push({ body: { pt: d.original, en: d.original, what_pt: '', what_en: '' }, docs: [d] });
-    const last = x => x.docs.reduce((m, d) => (d.written > m ? d.written : m), '');
-    return out.sort((x, y) => last(y).localeCompare(last(x)));
+    const by = new Map();
+    for (const d of items) if (d.voice === 'official') { const k = d.body || d.id; (by.get(k) || by.set(k, []).get(k)).push(d); }
+    return [...by].map(([k, list]) => {
+      const docs = [...list].sort((a, b) => b.written.localeCompare(a.written)), at = docs.findIndex(d => d.letter);
+      return {
+        id: k, body: bodies.find(b => b.id === k) || { id: null, pt: docs[0].original, en: docs[0].original, what_pt: '', what_en: '' },
+        docs, letter: docs[at]?.letter || null, unread: at < 0 ? docs : docs.slice(0, at), written: docs[0].written,
+      };
+    }).sort((x, y) => y.written.localeCompare(x.written));
   }
 
-  return { themes, places, plain, themeOf, placesOf, feed, comments, inPeriod, journey, nextMeeting, responses };
+  return { themes, places, bodies, letters, isPrivate, plain, themeOf, placesOf, feed, comments, inPeriod, journey, nextMeeting, responses };
 }
 
 return { create, iso, addDays, daysBetween };
