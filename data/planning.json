@@ -1,5 +1,5 @@
 {
- "fetched_at": "2026-12-28T16:43:43+00:00",
+ "fetched_at": "2026-12-29T15:04:29+00:00",
  "source": "https://planningaccess.bromley.gov.uk/pr/s/detail/a0lTv000003RpUXIA0?c__r=Arcus_BE_Public_Register",
  "application": {
   "reference": "26/02199/OUT",
@@ -32,6 +32,26 @@
   "open_for_comments": true
  },
  "documents": [
+  {
+   "id": "068Tv00000rBVWlIAO",
+   "title": "HE- GLAAS 28.09.26",
+   "category": "Consultee Comment",
+   "date": "2026-09-28",
+   "published": "2026-12-29",
+   "ext": "pdf",
+   "size": 163372,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000rBVWlIAO"
+  },
+  {
+   "id": "068Tv00000rBdFiIAK",
+   "title": "HE- GLAAS",
+   "category": "Consultee Comment",
+   "date": "2026-07-01",
+   "published": "2026-12-29",
+   "ext": "pdf",
+   "size": 348789,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000rBdFiIAK"
+  },
   {
    "id": "068Tv00000r0eAEIAY",
    "title": "Representation AM01 attachments",
@@ -101,6 +121,16 @@
    "ext": "pdf",
    "size": 257155,
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r03M3IAI"
+  },
+  {
+   "id": "068Tv00000r0C5tIAE",
+   "title": "GLA2026.0331 Land at Rookery Estates Bromley Common Stage 1 Report",
+   "category": "Consultee Comment",
+   "date": "2026-08-10",
+   "published": "2026-12-24",
+   "ext": "pdf",
+   "size": 451272,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0C5tIAE"
   },
   {
    "id": "068Tv00000qlvGEIAY",
@@ -661,6 +691,16 @@
    "ext": "pdf",
    "size": 191928,
    "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000lfzr6IAA"
+  },
+  {
+   "id": "068Tv00000lgdraIAA",
+   "title": "Forestry Commission final",
+   "category": "Consultee Comment",
+   "date": "2026-10-09",
+   "published": "2026-10-09",
+   "ext": "pdf",
+   "size": 81155,
+   "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000lgdraIAA"
   },
   {
    "id": "068Tv00000lh9ubIAA",
@@ -3974,9 +4014,9 @@
   }
  ],
  "comments": {
-  "total": 3679,
+  "total": 3686,
   "by_stance": {
-   "Object": 2578,
+   "Object": 2585,
    "Support": 1070,
    "Representation": 30,
    "Neutral": 1
@@ -4013,11 +4053,11 @@
     "Representation": 1
    },
    "2026-12": {
-    "Object": 41
+    "Object": 48
    }
   },
-  "last_comment_date": "2026-12-24",
-  "last_7_days": 19
+  "last_comment_date": "2026-12-29",
+  "last_7_days": 11
  },
  "committee": {
   "name": "Development Control Committee",

@@ -1,5 +1,74 @@
 [
  {
+  "fetched_at": "2026-12-29T15:04:29+00:00",
+  "summary_pt": "4 documento(s) novo(s). +7 comentário(s) públicos (total 3686). Ainda sem decisão e sem data de comitê publicada no registro.",
+  "summary_en": "4 new document(s). +7 public comment(s) (total 3686). Not yet decided; no committee date published on the register.",
+  "status": "Valid",
+  "decision": null,
+  "key_dates": {
+   "received_date": "2026-06-01",
+   "valid_date": "2026-06-16",
+   "consultation_deadline": "2026-11-12",
+   "earliest_decision_date": "2026-11-12",
+   "committee_date": null,
+   "scheduled_decision_date": null,
+   "decision_date": null,
+   "decision_notice_date": null
+  },
+  "changes": {
+   "fields": [],
+   "agenda_new": [],
+   "new_documents": [
+    {
+     "id": "068Tv00000rBVWlIAO",
+     "title": "HE- GLAAS 28.09.26",
+     "category": "Consultee Comment",
+     "date": "2026-09-28",
+     "published": "2026-12-29",
+     "ext": "pdf",
+     "size": 163372,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000rBVWlIAO"
+    },
+    {
+     "id": "068Tv00000rBdFiIAK",
+     "title": "HE- GLAAS",
+     "category": "Consultee Comment",
+     "date": "2026-07-01",
+     "published": "2026-12-29",
+     "ext": "pdf",
+     "size": 348789,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000rBdFiIAK"
+    },
+    {
+     "id": "068Tv00000r0C5tIAE",
+     "title": "GLA2026.0331 Land at Rookery Estates Bromley Common Stage 1 Report",
+     "category": "Consultee Comment",
+     "date": "2026-08-10",
+     "published": "2026-12-24",
+     "ext": "pdf",
+     "size": 451272,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000r0C5tIAE"
+    },
+    {
+     "id": "068Tv00000lgdraIAA",
+     "title": "Forestry Commission final",
+     "category": "Consultee Comment",
+     "date": "2026-10-09",
+     "published": "2026-10-09",
+     "ext": "pdf",
+     "size": 81155,
+     "url": "https://planningaccess.bromley.gov.uk/sfc/servlet.shepherd/version/download/068Tv00000lgdraIAA"
+    }
+   ],
+   "removed_documents": [],
+   "comments_total": 3686,
+   "comments_delta": 7,
+   "stance_delta": {
+    "Object": 7
+   }
+  }
+ },
+ {
   "fetched_at": "2026-12-25T13:51:18+00:00",
   "summary_pt": "5 documento(s) novo(s). +1 comentário(s) públicos (total 3679). Ainda sem decisão e sem data de comitê publicada no registro.",
   "summary_en": "5 new document(s). +1 public comment(s) (total 3679). Not yet decided; no committee date published on the register.",
